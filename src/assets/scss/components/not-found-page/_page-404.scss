@@ -1,0 +1,70 @@
+@use '@scss/variables' as *;
+@use '@scss/mixins/media-queries' as *;
+
+.not-found {
+  .items{
+    display: flex;
+    flex-direction: column;
+
+    & > *{
+      max-width: 576px;
+    }
+  }
+
+  .top-image,
+  .bottom-image{
+    width: 30vw;
+    height: 16.146vw;
+    object-fit: cover;
+
+    @include m(1024px){
+      width: 280px;
+      height: 100%;
+    }
+
+    @include m(460px){
+      width: 100%;
+      height: 100%;
+    }
+  }
+
+  .bottom-image{
+    align-self: flex-end;
+  }
+
+  .text{
+    margin-left: auto;
+    margin-right: auto;
+    position: relative;
+
+    &:after,
+    &:before{
+      content: "";
+      width: 120vw;
+      left: 0;
+      position: absolute;
+      height: 1px;
+      background-color: rgba($black, 0.06);
+
+      @include m(460px){
+        width: 100%;
+      }
+    }
+
+    &:after {
+      top: 40px;
+
+      @include m(1024px){
+        top: 26px;
+      }
+    }
+
+    &:before{
+      bottom: 40px;
+
+      @include m(1024px){
+        bottom: 26px;
+      }
+    }
+  }
+}

@@ -1,0 +1,62 @@
+@use '@scss/variables' as *;
+@use '@scss/mixins/media-queries' as *;
+
+.skills-section {
+  h4{
+    color: $red;
+  }
+
+  h5{
+    margin-bottom: 0;
+  }
+
+  .list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+
+    @include m(768px){
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include m(768px){
+      grid-template-columns: repeat(1, 1fr);
+    }
+
+    border-top: 1px solid $border-color;
+    border-left: 1px solid $border-color;
+
+    .item{
+      display: flex;
+      flex-direction: column;
+      position: sticky;
+      top: 40px;
+      background: white;
+    }
+
+    .detail{
+      display: none;
+    }
+  }
+
+  .skill-detail{
+    border-right: 1px solid $border-color;
+    border-bottom: 1px solid $border-color;
+    padding: 24px;
+    height: 100%;
+  }
+
+  .skill {
+    min-height: 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  &.full-detail{
+    .detail{
+      display: block;
+      border-top: 1px solid $border-color;
+      padding-top: 24px;
+    }
+  }
+}

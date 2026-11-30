@@ -1,0 +1,6 @@
+@use '@scss/mixins' as *;
+
+@include font-face(
+        'Geist Mono',
+        '@/assets/fonts/GeistMono.woff2'
+);

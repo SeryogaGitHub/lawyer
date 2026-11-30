@@ -1,0 +1,96 @@
+@use '@scss/variables' as *;
+@use '@scss/mixins/media-queries' as *;
+
+.main-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  border-bottom: 1px solid $border-color;
+  background: $white;
+  padding: 4px 0;
+
+  .center {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 32px;
+  }
+
+  .logo {
+    font-size: 24px;
+    color: $brown;
+    margin-bottom: 0;
+    max-width: 32px;
+    border-radius: 50%;
+  }
+
+  .main-nav {
+    gap: 32px;
+
+    @include m(1024px){
+      width: 100%;
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 100%;
+      background: $white;
+      flex-direction: column;
+      justify-content: center;
+      font-size: 4.4vw;
+      font-weight: 700;
+      opacity: 0;
+      visibility: hidden;
+    }
+  }
+}
+
+body.open-menu{
+  @include m(1024px){
+    overflow: hidden;
+  }
+
+  .main-header{
+    .main-nav{
+      @include m(1024px){
+        opacity: 1;
+        visibility: visible;
+      }
+    }
+  }
+}
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  transition: .8s;
+
+  a {
+    display: flex;
+    align-items: center;
+    position: relative;
+    padding-left: 28px;
+
+    &:before{
+      content: '';
+      height: 6px;
+      width: 6px;
+      border-radius: 16px;
+      background: $red;
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      margin: auto;
+      transition: .3s;
+    }
+  }
+
+  .router-link-active, a:hover {
+    opacity: 1;
+    color: $red;
+
+    &:before {
+      width: 16px;
+    }
+  }
+}

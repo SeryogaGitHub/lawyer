@@ -1,0 +1,35 @@
+@use '@scss/variables' as *;
+@use '@scss/mixins/media-queries' as *;
+
+.top-contact{
+  a{
+    color: $red;
+    font-weight: 500;
+  }
+
+  .items{
+    display: flex;
+    align-items: center;
+
+    & > *{
+      flex: 1;
+    }
+  }
+
+  .image{
+    margin-left: 10vw;
+
+    @include m(768px){
+      margin-left: 40px;
+    }
+
+    @include m(560px){
+      display: none;
+    }
+  }
+
+  .title{
+    border-top: $border;
+    padding-top: 16px;
+  }
+}

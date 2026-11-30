@@ -1,0 +1,23 @@
+@use '@scss/variables' as *;
+@use '@scss/mixins/media-queries' as *;
+
+.top-section {
+  min-height: calc(100vh - 42px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  .image{
+    max-width: 760px;
+
+    @include m(1024px){
+      max-width: 460px;
+    }
+  }
+
+  .flex{
+    @include m(1024px){
+      flex-direction: column-reverse;
+    }
+  }
+}
