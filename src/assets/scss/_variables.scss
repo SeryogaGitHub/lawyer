@@ -1,11 +1,17 @@
 @use '@scss/mixins/media-queries' as *;
 
-$f: 'Geist Mono', monospace;
+$f: 'Roman', sans-serif;
+$f5: 'Medium', sans-serif;
 
-$black: #212121;
+$black: #010101;
+$dark: #2F2F2F;
 $white: #fff;
 $red: #db3335;
 $brown: #847979;
+
+$cream: #E9E2CF;
+$gold: #FCAE35;
+$dark-green: #1B2518;
 
 $border: 1px solid rgba($black, 0.16);
 $border-color: rgba($black, 0.16);

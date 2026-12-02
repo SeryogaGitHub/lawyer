@@ -1,6 +1,13 @@
 @use '@scss/mixins' as *;
 
 @include font-face(
-        'Geist Mono',
-        '@/assets/fonts/GeistMono.woff2'
+        'Roman',
+        '@/assets/fonts/HelveticaNeueCyr-Roman.woff2',
+        400
+);
+
+@include font-face(
+        'Medium',
+        '@/assets/fonts/HelveticaNeueCyr-Medium.woff2',
+        500
 );

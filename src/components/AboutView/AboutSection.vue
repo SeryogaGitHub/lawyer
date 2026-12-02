@@ -3,9 +3,9 @@
 </script>
 
 <template>
-  <section class="section top-section">
+  <section class="section">
     <div class="center">
-      <h1>Home page</h1>
+      <h1></h1>
     </div>
   </section>
 </template>

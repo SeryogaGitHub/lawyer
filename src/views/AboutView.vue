@@ -5,7 +5,7 @@ import AboutSection from "@/components/AboutView/AboutSection.vue";
 </script>
 
 <template>
-  <div class="page home">
+  <div class="page">
     <Header />
 
     <main class="main-content">

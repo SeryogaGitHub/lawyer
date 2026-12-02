@@ -45,9 +45,9 @@ body {
   scroll-behavior: smooth;
   text-rendering: optimizeSpeed;
   font-family: $f;
-  font-size: 16px;
+  font-size: 18px;
   color: $brown;
-  background: $white url(@img/bg.jpg) repeat;
+  background: $dark-green;
 }
 
 body,

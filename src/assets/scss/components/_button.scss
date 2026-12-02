@@ -5,16 +5,14 @@
   min-height: 46px;
   padding: 12px 24px;
   border-radius: $r-4;
-  background: $red;
-  color: $white;
-  font-weight: 600;
+  background: $gold;
+  color: $black;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  letter-spacing: -2%;
   margin-top: 60px;
   white-space: nowrap;
-  min-width: 190px;
+  min-width: 130px;
   position: relative;
   transition: .7s;
   overflow: hidden;
@@ -29,25 +27,10 @@
     left: 0;
   }
 
-  &:after{
-    content: "";
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    height: 0;
-    transition: .3s;
-    border-radius: $r-4;
-    background: rgba($black, 0.8);
-    z-index: -1;
-  }
-
   &:hover{
     transform: scale(1.03);
-
-    &:after{
-      height: 100%;
-    }
+    background: lighten($dark-green,10%);
+    color: $white;
 
     svg, img{
       left: 6px;
@@ -67,10 +50,11 @@
   &.white{
     border: 1px solid rgba($black, 0.16);
     background: $white;
-    color: $brown;
+    color: $black;
 
     &:hover{
       color: $white;
+      background: $gold;
 
       path{
         stroke: $white;

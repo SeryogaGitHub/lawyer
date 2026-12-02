@@ -2,15 +2,15 @@
 @use '@scss/mixins/media-queries' as *;
 
 .center {
-  width: min(100% - 40px, 1600px);
+  width: min(100% - 60px, 1320px);
   margin-inline: auto;
 }
 
 .section {
-  padding: 60px 0;
+  padding: 80px 0;
 
   @include m(1024px){
-    padding: 50px 0;
+    padding: 60px 0;
   }
 
   @include m(560px){

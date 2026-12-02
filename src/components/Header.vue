@@ -2,6 +2,7 @@
 import {ref, watch, onUnmounted} from 'vue';
 import MainNav from "@/components/MainNav.vue";
 import logo from '@/assets/image/logo.svg';
+import BaseButton from "@/components/BaseButton.vue";
 
 const btnMenu = ref(false);
 
@@ -18,14 +19,15 @@ onUnmounted(() => {
 <template>
   <header class="main-header">
     <div class="center">
-
       <RouterLink
           to="/"
-          class="logo h3">
+          class="logo">
         <img :src="logo" alt="logo">
       </RouterLink>
 
       <MainNav />
+
+      <BaseButton type="buttons" class="btn">Get in Touch</BaseButton>
 
       <button
           class="btn-menu"
