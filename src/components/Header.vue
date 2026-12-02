@@ -1,10 +1,11 @@
 <script setup>
-import {ref, watch, onUnmounted} from 'vue';
+import {ref, watch, onUnmounted, onMounted, onBeforeUnmount} from 'vue';
 import MainNav from "@/components/MainNav.vue";
 import logo from '@/assets/image/logo.svg';
 import BaseButton from "@/components/BaseButton.vue";
 
 const btnMenu = ref(false);
+const isScrolled = ref(false)
 
 watch(btnMenu, (value) => {
   document.body.classList.toggle('open-menu', value);
@@ -14,10 +15,21 @@ onUnmounted(() => {
   document.body.classList.remove('open-menu');
 });
 
+const onScroll = () => { isScrolled.value = window.scrollY > 20 }
+
+onMounted(() => {
+  window.addEventListener('scroll', onScroll, { passive: true })
+  onScroll()
+})
+
+onBeforeUnmount(() => {
+  window.removeEventListener('scroll', onScroll)
+})
+
 </script>
 
 <template>
-  <header class="main-header">
+  <header class="main-header" :class="{ 'scroll': isScrolled }">
     <div class="center">
       <RouterLink
           to="/"

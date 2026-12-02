@@ -5,7 +5,15 @@
   position: fixed;
   width: 100%;
   top: 38px;
-  z-index: 3;
+  z-index: 5;
+  transition: .3s;
+
+  &.scroll{
+    background: rgba($dark-green, .8);
+    backdrop-filter: blur(12px);
+    top: 0;
+    padding: 8px 0;
+  }
 
   .center {
     display: flex;

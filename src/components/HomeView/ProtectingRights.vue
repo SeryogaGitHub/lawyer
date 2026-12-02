@@ -24,12 +24,12 @@ import CircleText from "@/components/CircleText.vue";
               <img :src="protectingRights1" alt="">
 
               <div>
-                <h3>Commercial Litigation</h3>
+                <h4>Commercial Litigation</h4>
 
-                <p>
+                <h6>
                   Ultrices massa felis dolor imperdiet penatibus magna volutpat dis etiam condimentum feugiat habitant
                   nunc
-                </p>
+                </h6>
               </div>
             </div>
 
@@ -37,11 +37,11 @@ import CircleText from "@/components/CircleText.vue";
               <img :src="protectingRights2" alt="">
 
               <div>
-                <h3>Strategic Information</h3>
+                <h4>Strategic Information</h4>
 
-                <p>
+                <h6>
                   Eros a ex at penatibus cras odio ullamcorper penatibus bibendum aptent lectus lobortis bibendum per
-                </p>
+                </h6>
               </div>
             </div>
           </div>
@@ -58,9 +58,19 @@ import CircleText from "@/components/CircleText.vue";
           </a>
 
           <dl class="skills">
-            <div v-for="[label, percent] in [['Corporate Law Specialist', 94], ['Case Management', 90], ['Research & Analysis Skill', 75]]" :key="label">
-              <dt>{{ label }}</dt><dd>{{ percent }}%</dd>
-              <dd class="skills__bar" :style="{ '--progress': percent + '%' }"></dd>
+            <div
+                v-for="[label, percent] in
+                [['Corporate Law Specialist', 90],
+                ['Case Management', 80],
+                ['Research & Analysis Skill', 75]]"
+                :key="label"
+            >
+              <dt>{{ label }}</dt>
+              <dd>{{ percent }}%</dd>
+              <dd
+                  class="bar"
+                  :style="{ '--progress': percent + '%' }">
+              </dd>
             </div>
           </dl>
         </div>

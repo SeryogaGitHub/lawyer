@@ -1,20 +1,11 @@
 @use '@scss/variables' as *;
 @use '@scss/mixins/media-queries' as *;
 
-:root {
-  --cream: #e9e2cc;
-  --forest: #1b2518;
-  --gold: #ffbd52;
-  --ink: #1c2017;
-  --uikit-button-background: var(--gold);
-  --uikit-button-border-color: var(--gold);
-  --uikit-default-settings-container-width: 1280px;
-  --uikit-default-settings-container-padding: clamp(18px, 4vw, 58px);
-  --uikit-default-settings-section-padding: clamp(45px, 6vw, 88px) 0;
-  --uikit-default-settings-title-font-size: clamp(1.8rem, 3.25vw, 3rem);
-}
-
 .protecting-rights{
+  h6{
+    color: rgba($white, .8);
+  }
+
   .items{
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -128,7 +119,26 @@
     }
   }
 
-  .skills { margin-top: 16px; }
-  .skills > div { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 12px; font-size: .875rem; margin-block: 8px; }
-  .skills__bar { grid-column: 1 / -1; height: 2px; background: linear-gradient(90deg, var(--ink) var(--progress), #b7ad96 var(--progress)); }
+  .skills {
+    margin-top: 16px;
+
+    div {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 4px 12px;
+      margin-block: 8px;
+      font-size: 0.875rem;
+    }
+
+    .bar {
+      grid-column: 1 / -1;
+      height: 2px;
+      background: linear-gradient(
+              90deg,
+              $dark var(--progress),
+              rgba($dark, .1) var(--progress)
+      );
+    }
+  }
 }
