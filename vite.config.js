@@ -1,9 +1,11 @@
-import vue from '@vitejs/plugin-vue'
+
 import { fileURLToPath, URL } from 'node:url'
+import vue from '@vitejs/plugin-vue'
 import { defineConfig } from 'vite'
 
-// https://vite.dev/config/
 export default defineConfig({
+  base: '/lawyer/',
+
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),
@@ -12,9 +14,10 @@ export default defineConfig({
       '@data': fileURLToPath(new URL('./src/data', import.meta.url)),
     },
   },
+
+  plugins: [vue()],
+
   devtools: {
-    // Remove this `apply` property to enable devtools for build as well
     apply: 'serve',
   },
-  plugins: [vue()],
 })

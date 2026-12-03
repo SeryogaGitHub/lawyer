@@ -1,32 +1,17 @@
 @use 'variables' as *;
 @use '@scss/mixins/media-queries' as *;
 
-.mt-24{
-  margin-top: 24px;
-
-  @include m(768px){
-    margin-top: 16px;
-  }
-}
-
-.mt-20{
-  margin-top: 20px;
-
-  @include m(768px){
-    margin-top: 16px;
-  }
-}
-
-.mt-12{
-  margin-top: 12px;
-}
-
 .m-auto{
   margin: auto;
 }
 
-.mt-60{
-  margin-top: 60px;
+.m-auto-x{
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.mt-52{
+  margin-top: 52px;
 
   @include m(1024px){
     margin-top: 30px;
@@ -41,20 +26,8 @@
   margin-bottom: 0;
 }
 
-.mb-24{
-  margin-bottom: 24px;
-
-  @include m(768px){
-    margin-top: 16px;
-  }
-}
-
 .text-center{
   text-align: center;
-}
-
-.text-red{
-  color: $red;
 }
 
 .break-word{
@@ -62,28 +35,19 @@
   word-wrap: break-word;
 }
 
-.btns{
-  display: flex;
-  grid-gap: 32px;
-
-  @include m(768px){
-    grid-gap: 16px;
-  }
-
-  @include m(560px){
-    flex-direction: column;
-  }
-
-  .btn{
-    margin-top: 0;
-
-    @include m(1024px){
-      width: 100%;
-    }
-  }
-}
-
 .bg-cream{
   background-color: $cream;
   color: $black;
+}
+
+.icon-gold{
+  background: $gold;
+  min-width: 56px;
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  margin-right: 24px;
 }

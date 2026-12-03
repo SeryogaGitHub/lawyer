@@ -1,64 +1,99 @@
+@use 'sass:color';
 @use '@scss/variables' as *;
 @use '@scss/mixins/media-queries' as *;
 
-.btn{
+.btn {
   min-height: 46px;
+  min-width: 130px;
   padding: 12px 24px;
-  border-radius: $r-4;
-  background: $gold;
-  color: $black;
+  margin-top: 32px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  margin-top: 32px;
-  white-space: nowrap;
-  min-width: 130px;
   position: relative;
-  transition: .7s;
+  isolation: isolate;
   overflow: hidden;
+  border-radius: $r-4;
+  background: $gold;
+  color: $black;
+  white-space: nowrap;
+  box-shadow: 0 10px 25px rgba($gold, .3), 0 4px 10px rgba($black, .12);
+  transition: transform .35s cubic-bezier(.2, .8, .2, 1), background .35s ease, box-shadow .35s ease;
 
-  @include m(460px){
+  @include m(460px) {
     width: 100%;
   }
 
-  svg, img{
+  svg, img {
     position: relative;
-    transition: .3s;
     left: 0;
+    transition: transform .35s ease;
   }
 
-  &:hover{
-    transform: scale(1.03);
-    background: lighten($dark-green,10%);
-    color: $white;
+  &:hover {
+    transform: translateY(1px) scale(0.99);
+    background: color.adjust($gold, $lightness: 5%);
+    box-shadow: 0 0 0 rgba($gold, .3);
 
-    svg, img{
-      left: 6px;
+    &::before {
+      left: 150%;
+    }
+
+    svg, img {
+      transform: translateX(6px);
     }
   }
 
-  @include m(1024px){
-    margin-top: 30px;
+  &:active {
+    transform: translateY(0) scale(.98);
+    box-shadow: 0 3px 8px rgba($gold, .2);
   }
 
-  & > *{
-    &:first-child{
+  & > * {
+    &:first-child {
       margin-right: 12px;
     }
   }
 
-  &.white{
-    border: 1px solid rgba($black, 0.16);
+  &.white {
+    border: 1px solid rgba($black, .16);
     background: $white;
     color: $black;
 
-    &:hover{
-      color: $white;
+    &:hover {
       background: $gold;
+      color: $white;
+      box-shadow: 0 10px 25px rgba($gold, .3), 0 4px 10px rgba($black, .12);
 
-      path{
+      path {
         stroke: $white;
       }
+    }
+  }
+
+  &.border{
+    background: transparent;
+    border: 1px solid rgba($white, .1);
+    color: $white;
+    box-shadow: 0 4px 10px rgba($black, .3);
+  }
+
+  @include m(1024px) {
+    margin-top: 30px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+
+    &::before,
+    svg,
+    img {
+      transition: none;
+    }
+
+    &:hover,
+    &:active {
+      transform: none;
     }
   }
 }

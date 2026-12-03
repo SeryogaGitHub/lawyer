@@ -3,6 +3,8 @@ import Header from '@/components/Header.vue';
 import TopSection from '@/components/HomeView/TopSection.vue';
 import Footer from "@/components/Footer.vue";
 import ProtectingRights from "@/components/HomeView/ProtectingRights.vue";
+import WhyWe from "@/components/HomeView/WhyWe.vue";
+import OurExpertise from "@/components/HomeView/OurExpertise.vue";
 </script>
 
 <template>
@@ -12,6 +14,8 @@ import ProtectingRights from "@/components/HomeView/ProtectingRights.vue";
     <main class="main-content">
       <TopSection />
       <ProtectingRights />
+      <WhyWe />
+      <OurExpertise />
     </main>
 
     <Footer />

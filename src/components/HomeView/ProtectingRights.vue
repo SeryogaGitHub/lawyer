@@ -19,7 +19,7 @@ import CircleText from "@/components/CircleText.vue";
 
           <a class="btn" href="#about">Learn More</a>
 
-          <div class="information-card">
+          <div class="information-card mt-52">
             <div class="card">
               <img :src="protectingRights1" alt="">
 
