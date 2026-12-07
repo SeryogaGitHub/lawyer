@@ -1,17 +1,25 @@
 <script setup>
-  import topImage from '@img/index-page/top-section/top-section.jpg'
+import topImage from '@img/index-page/top-section/top-section.jpg'
+import { topSection } from '@data/topSection.js'
 </script>
 
 <template>
   <section class="top-section">
-    <div class="image"
-         :style="{ backgroundImage: `url(${topImage})` }"></div>
+    <div
+        class="image"
+        :style="{ backgroundImage: `url(${topImage})` }"
+    ></div>
 
     <div class="center">
-      <h1 class="title">Your Trusted Legal Partners for Every Step of the Way</h1>
-      <p class="description">Offering tailored legal solutions to meet your unique needs, with professionalism and care at every step.</p>
+      <h1 class="title">{{ topSection.title }}</h1>
 
-      <a class="btn" href="#about">Learn More</a>
+      <p class="description">
+        {{ topSection.description }}
+      </p>
+
+      <a class="btn" :href="topSection.button.link">
+        {{ topSection.button.text }}
+      </a>
     </div>
   </section>
 </template>

@@ -22,6 +22,10 @@
   padding-bottom: 0;
 }
 
+.mb-32{
+  margin-bottom: 32px;
+}
+
 .mb-0{
   margin-bottom: 0;
 }
@@ -38,6 +42,10 @@
 .bg-cream{
   background-color: $cream;
   color: $black;
+
+  p{
+    color: rgba($black, .8);
+  }
 }
 
 .icon-gold{

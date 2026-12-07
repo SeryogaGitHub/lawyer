@@ -1,0 +1,55 @@
+@use '@scss/variables' as *;
+
+.our-expertise{
+  .description{
+    max-width: 550px;
+  }
+
+  .our-expertise-slider{
+    margin-bottom: 48px;
+    padding-bottom: 48px;
+    font-size: 16px;
+
+    .slide{
+      background: transparent;
+      border-right: 1px solid rgba($white, .1);
+      border-radius: 0;
+      min-height: 320px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      transition: .3s;
+      padding: 32px;
+    }
+
+    .swiper-slide-active{
+      .slide{
+        border-radius: 12px;
+        background: rgba($white, .1);
+        border-right: transparent;
+      }
+    }
+
+    .btn{
+      margin-top: auto;
+    }
+
+    .swiper-slide{
+      height: initial;
+      display: flex;
+    }
+
+    .swiper-pagination{
+      bottom: 0;
+    }
+
+    .swiper-wrapper{
+      display: flex;
+      align-items: stretch;
+    }
+
+    .icon-gold{
+      margin-bottom: 16px;
+    }
+  }
+}

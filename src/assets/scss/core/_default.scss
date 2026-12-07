@@ -46,7 +46,7 @@ body {
   text-rendering: optimizeSpeed;
   font-family: $f;
   font-size: 18px;
-  color: $brown;
+  color: $white;
   background: $dark-green;
 }
 
@@ -240,6 +240,7 @@ img {
 
 p {
   line-height: 1.4;
+  color: rgba($white, .8);
 
   @include m(768px) {
     line-height: 1.5;

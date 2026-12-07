@@ -81,49 +81,46 @@ const slides = [
 </script>
 
 <template>
-  <Swiper
-      :modules="modules"
-      :slides-per-view="4"
-      :space-between="24"
-      :loop="true"
-      :navigation="false"
-      :pagination="{ clickable: true }"
-      :autoplay="{ delay: 3000 }"
-      :breakpoints="{
-      320: { slidesPerView: 1 },
-      576: { slidesPerView: 2 },
-      992: { slidesPerView: 3 }
-    }"
-  >
-    <SwiperSlide
-        v-for="slide in slides"
-        :key="slide.id"
-    >
-      <div class="slide">
-        <div class="icon-gold">
-          <img
-              v-if="getImage(slide.icon)"
-              :src="getImage(slide.icon)"
-              :alt="slide.title"
-          >
-        </div>
+  <section class="clients-say section bg-cream">
+    <div class="center">
+      <h2 class="text-center">What Our Clients Say</h2>
 
-        <h3>{{ slide.title }}</h3>
-        <p>{{ slide.description }}</p>
+      <Swiper
+          :modules="modules"
+          :slides-per-view="1"
+          :loop="true"
+          :navigation="false"
+          :pagination="{ clickable: true }"
+          :autoplay="{ delay: 3000 }"
+      >
+        <SwiperSlide
+            v-for="slide in slides"
+            :key="slide.id"
+        >
+          <div class="slide">
+            <div class="mb-32">
+              <div class="icon-gold">
+                <img
+                    v-if="getImage(slide.icon)"
+                    :src="getImage(slide.icon)"
+                    :alt="slide.title"
+                >
+              </div>
 
-        <a :href="slide.link" class="btn">
-          Learn More
-        </a>
-      </div>
-    </SwiperSlide>
-  </Swiper>
+              <h4>{{ slide.title }}</h4>
+              <p>{{ slide.description }}</p>
+            </div>
+
+            <a :href="slide.link" class="btn border">
+              Learn More
+            </a>
+          </div>
+        </SwiperSlide>
+      </Swiper>
+    </div>
+  </section>
 </template>
 
-<style scoped lang="scss">
-.slide {
-  min-height: 250px;
-  padding: 30px;
-  background: #eee;
-  border-radius: 12px;
-}
+<style scoped>
+
 </style>
