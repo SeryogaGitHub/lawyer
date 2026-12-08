@@ -1,3 +1,58 @@
-.clients-say{
+@use '@scss/variables' as *;
 
+.clients-say{
+  .swiper-wrapper{
+    &:after, &:before{
+      content: "";
+      width: 50px;
+      height: 50px;
+      position: absolute;
+      background: url(@img/icon/quote.svg) no-repeat center center/cover;
+    }
+
+    &:before{
+      top: 0;
+      left: 0;
+    }
+
+    &:after{
+      bottom: 0;
+      right: 0;
+      transform: rotate(180deg);
+    }
+  }
+
+  .rating {
+    margin: 0 auto 20px;
+  }
+
+  .text{
+    font-size: 32px;
+    line-height: 48px;
+    margin-bottom: 20px;
+    text-align: center;
+  }
+
+  .description{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    img{
+      width: 48px;
+      min-width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      margin-right: 12px;
+    }
+
+    h6{
+      color: $black;
+    }
+
+    p{
+      color: rgba($black, 0.6);
+      font-size: 14px;
+    }
+  }
 }

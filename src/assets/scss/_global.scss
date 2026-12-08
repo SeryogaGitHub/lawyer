@@ -59,3 +59,10 @@
   border-radius: 4px;
   margin-right: 24px;
 }
+
+.rating {
+  width: 178px;
+  height: 30px;
+  background: linear-gradient(90deg, $gold var(--progress), #d9d9d9 var(--progress));
+  mask: url("@img/index-page/clients-say/rating.svg") no-repeat left center / 100% 100%;
+}
