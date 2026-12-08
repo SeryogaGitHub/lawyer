@@ -2,10 +2,6 @@
 import {Swiper, SwiperSlide} from 'swiper/vue';
 import {Navigation, Pagination, Autoplay} from 'swiper/modules';
 
-import 'swiper/css';
-import 'swiper/css/navigation';
-import 'swiper/css/pagination';
-
 const modules = [Navigation, Pagination, Autoplay];
 
 const images = import.meta.glob(

@@ -6,6 +6,7 @@ import ProtectingRights from "@/components/HomeView/ProtectingRights.vue";
 import WhyWe from "@/components/HomeView/WhyWe.vue";
 import OurExpertise from "@/components/HomeView/OurExpertise.vue";
 import ClientsSay from "@/components/HomeView/ClientsSay.vue";
+import CasesSection from "@/components/HomeView/CasesSection.vue";
 </script>
 
 <template>
@@ -18,6 +19,7 @@ import ClientsSay from "@/components/HomeView/ClientsSay.vue";
       <WhyWe />
       <OurExpertise />
       <ClientsSay />
+      <CasesSection />
     </main>
 
     <Footer />

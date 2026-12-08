@@ -1,13 +1,6 @@
 <script setup>
-import {Swiper, SwiperSlide} from 'swiper/vue';
-import {Navigation, Pagination, Autoplay} from 'swiper/modules';
 import {clientsSay} from '@data/clientsSay';
-
-import 'swiper/css';
-import 'swiper/css/navigation';
-import 'swiper/css/pagination';
-
-const modules = [Navigation, Pagination, Autoplay];
+import {Swiper, SwiperSlide} from 'swiper/vue';
 
 const images = import.meta.glob(
     '@/assets/image/index-page/clients-say/*.{jpg,jpeg,png,webp,avif,svg}',
