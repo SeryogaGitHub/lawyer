@@ -3,6 +3,10 @@ import protectingRights1 from '@img/index-page/protecting-rights/protecting-righ
 import protectingRights2 from '@img/index-page/protecting-rights/protecting-rights-2.jpg'
 import protectingRights3 from '@img/index-page/protecting-rights/protecting-rights-3.jpg'
 
+import { ref, onMounted, onBeforeUnmount } from 'vue'
+import GLightbox from 'glightbox'
+import 'glightbox/dist/css/glightbox.css'
+
 import CircleText from '@/components/CircleText.vue'
 import { protectingRights } from '@data/protectingRights'
 
@@ -10,6 +14,29 @@ const images = {
   protectingRights1,
   protectingRights2,
   protectingRights3,
+}
+
+let lightbox
+
+onMounted(() => {
+  lightbox = GLightbox({
+    elements: [
+      {
+        href: 'https://www.youtube.com/watch?v=RoYmCpB9D-U',
+        type: 'video',
+        source: 'youtube'
+      }
+    ],
+    autoplayVideos: true
+  })
+})
+
+onBeforeUnmount(() => {
+  lightbox?.destroy()
+})
+
+const openVideo = () => {
+  lightbox?.open()
 }
 </script>
 
@@ -58,7 +85,7 @@ const images = {
                 alt=""
             >
 
-            <div class="play">
+            <div class="play" @click="openVideo">
               <svg
                   xmlns="http://www.w3.org/2000/svg"
                   width="24"

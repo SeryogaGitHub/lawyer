@@ -1,6 +1,21 @@
 @use '@scss/variables' as *;
 
 .our-expertise{
+  .swiper{
+    position: relative;
+
+    &:after{
+      content: "";
+      position: absolute;
+      width: 180px;
+      height: 100%;
+      z-index: 2;
+      right: 0;
+      top: 0;
+      background: linear-gradient(90deg, rgba(27, 37, 24, 0.00392157) -5.69%, #1B2518 62.06%);
+    }
+  }
+
   .description{
     max-width: 550px;
   }
