@@ -2,7 +2,6 @@
 import whyWeImage from '@img/index-page/why-we/why-we.png'
 import { whyWe } from '@data/whyWe'
 
-
 const images = import.meta.glob(
     '@/assets/image/index-page/why-we/*.{jpg,jpeg,png,webp,avif,svg}',
     {

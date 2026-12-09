@@ -8,6 +8,7 @@ import OurExpertise from "@/components/HomeView/OurExpertise.vue";
 import ClientsSay from "@/components/HomeView/ClientsSay.vue";
 import CasesSection from "@/components/HomeView/CasesSection.vue";
 import SegmentedPicker from "@/components/HomeView/SegmentedPicker.vue";
+import LegalSupport from "@/components/HomeView/LegalSupport.vue";
 </script>
 
 <template>
@@ -22,6 +23,7 @@ import SegmentedPicker from "@/components/HomeView/SegmentedPicker.vue";
       <ClientsSay />
       <CasesSection />
       <SegmentedPicker />
+      <LegalSupport />
     </main>
 
     <Footer />
