@@ -24,7 +24,7 @@ export default defineConfig(({ mode }) => {
       }),
       pagesFallback()
     ],
-    base,
+    base: '/lawyer/',
     build: {
       // Keep eligible rasters external so every one can be measured independently.
       assetsInlineLimit: (filePath) => /\.(?:jpe?g|png)$/i.test(filePath) ? false : undefined
