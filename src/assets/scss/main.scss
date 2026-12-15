@@ -1,9 +1,6 @@
-@use 'variables' as *;
-@use 'core';
-@use 'animate';
-@use 'mixins';
-
-@use 'header-footer';
-
+@use 'reset';
+@use 'default';
+@use 'typography';
 @use 'components';
 @use 'global';
+@use 'animations';

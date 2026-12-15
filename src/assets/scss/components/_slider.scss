@@ -1,21 +1,13 @@
 @use '@scss/variables' as *;
 
-body{
-  .swiper{
-    padding-bottom: 60px;
+.swiper-pagination-bullet {
+  background: currentColor;
+  opacity: .45;
+}
 
-    .swiper-pagination-bullet{
-      background: $white;
-      opacity: 1;
-      width: 12px;
-      height: 12px;
-      border-radius: 12px;
-      transition: .3s;
-
-      &-active{
-        background: $gold;
-        width: 32px;
-      }
-    }
-  }
+.swiper-pagination-bullet-active {
+  background: $gold;
+  opacity: 1;
+  width: 26px;
+  border-radius: 6px;
 }

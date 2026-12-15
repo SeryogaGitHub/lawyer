@@ -1,54 +1,80 @@
 @use 'variables' as *;
-@use '@scss/mixins/media-queries' as *;
+@use '@scss/mixins' as *;
 
-.m-auto{
+.center {
+  width: min(92%, 1320px);
+  margin-inline: auto;
+}
+
+.section {
+  padding: 80px 0;
+
+  @include m(1024px) {
+    padding: 60px 0;
+  }
+
+  @include m(560px) {
+    padding: 40px 0;
+  }
+
+  @include m(460px) {
+    padding: 32px 0;
+  }
+}
+
+.m-auto {
   margin: auto;
 }
 
-.m-auto-x{
+.m-auto-x {
   margin-left: auto;
   margin-right: auto;
 }
 
-.mt-52{
+.mt-52 {
   margin-top: 52px;
 
-  @include m(1024px){
+  @include m(1024px) {
     margin-top: 30px;
   }
 }
 
-.pb-0{
+.pb-0 {
   padding-bottom: 0;
 }
 
-.mb-32{
+.mb-32 {
   margin-bottom: 32px;
 }
 
-.mb-0{
+.mb-0 {
   margin-bottom: 0;
 }
 
-.text-center{
+.text-center {
   text-align: center;
 }
 
-.break-word{
+.break-word {
   overflow-wrap: break-word;
   word-wrap: break-word;
 }
 
-.bg-cream{
+.bg-cream {
   background-color: $cream;
   color: $black;
 
-  p{
+  p {
     color: rgba($black, .8);
   }
 }
 
-.icon-gold{
+.dark {
+  background: $dark-green;
+  color: $white;
+}
+
+.icon-gold {
   background: $gold;
   min-width: 56px;
   width: 56px;
@@ -59,7 +85,7 @@
   border-radius: 4px;
   margin-right: 24px;
 
-  &.border{
+  &.border {
     border: 1px solid $gold;
     background-color: transparent;
   }
@@ -68,6 +94,15 @@
 .rating {
   width: 178px;
   height: 30px;
-  background: linear-gradient(90deg, $gold var(--progress), #d9d9d9 var(--progress));
+  background: linear-gradient(90deg, $gold var(--progress, 0%), #d9d9d9 var(--progress, 0%));
   mask: url("@img/index-page/clients-say/rating.svg") no-repeat left center / 100% 100%;
 }
+
+.section-intro {
+  max-width: 520px;
+  margin: 1rem 0 1.5rem;
+  color: inherit;
+  opacity: .78;
+}
+
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }

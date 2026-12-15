@@ -1,6 +1,6 @@
 @use 'sass:color';
 @use '@scss/variables' as *;
-@use '@scss/mixins/media-queries' as *;
+@use '@scss/mixins' as *;
 
 .btn {
   min-height: 46px;

@@ -1,5 +1,5 @@
 @use '@scss/variables' as *;
-@use '@scss/mixins/media-queries' as *;
+@use '@scss/mixins' as *;
 
 body.open-menu, .btn-menu.open{
   .btn-menu{
@@ -56,7 +56,7 @@ body.open-menu, .btn-menu.open{
     position: absolute;
     height: 4px;
     width: 100%;
-    background: $red;
+    background: $gold;
     border-radius: 9px;
     opacity: 1;
     left: 0;

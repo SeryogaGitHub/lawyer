@@ -1,31 +1,25 @@
 <script setup>
-import Header from '@/components/Header.vue';
-import TopSection from '@/components/HomeView/TopSection.vue';
-import Footer from "@/components/Footer.vue";
-import ProtectingRights from "@/components/HomeView/ProtectingRights.vue";
-import WhyWe from "@/components/HomeView/WhyWe.vue";
-import OurExpertise from "@/components/HomeView/OurExpertise.vue";
-import ClientsSay from "@/components/HomeView/ClientsSay.vue";
-import CasesSection from "@/components/HomeView/CasesSection.vue";
-import SegmentedPicker from "@/components/HomeView/SegmentedPicker.vue";
-import LegalSupport from "@/components/HomeView/LegalSupport.vue";
+import TopSection from '@/components/HomeView/top-block/TopSection.vue'
+import ProtectingRights from '@/components/HomeView/protecting-rights/ProtectingRights.vue'
+import WhySection from '@/components/HomeView/why/WhySection.vue'
+import ExpertiseSection from '@/components/HomeView/expertise/ExpertiseSection.vue'
+import ReviewsSection from '@/components/HomeView/reviews/ReviewsSection.vue'
+import CasesSection from '@/components/HomeView/cases/CasesSection.vue'
+import StatsSection from '@/components/HomeView/stats/StatsSection.vue'
+import BlogSection from '@/components/HomeView/blog/BlogSection.vue'
+import LegalSupport from '@/components/HomeView/legal-support/LegalSupport.vue'
+
+const emit = defineEmits(['contact', 'details'])
 </script>
 
 <template>
-  <div class="page">
-    <Header />
-
-    <main class="main-content">
-      <TopSection />
-      <ProtectingRights />
-      <WhyWe />
-      <OurExpertise />
-      <ClientsSay />
-      <CasesSection />
-      <SegmentedPicker />
-      <LegalSupport />
-    </main>
-
-    <Footer />
-  </div>
+  <TopSection />
+  <ProtectingRights @details="emit('details', $event)" />
+  <WhySection />
+  <ExpertiseSection @details="emit('details', $event)" />
+  <ReviewsSection />
+  <CasesSection />
+  <StatsSection />
+  <BlogSection @details="emit('details', $event)" />
+  <LegalSupport @contact="emit('contact')" />
 </template>
