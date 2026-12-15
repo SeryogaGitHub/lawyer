@@ -1,0 +1,66 @@
+@use '@scss/variables' as *;
+
+.why {
+  overflow: hidden;
+
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 5%;
+
+    > img {
+      height: clamp(300px, 48vw, 660px);
+      width: 100%;
+      object-fit: contain;
+      object-position: bottom center;
+      align-self: end;
+    }
+  }
+
+  .list {
+    list-style: none;
+    padding: 0;
+    margin: 2rem 0 3rem;
+    max-width: 580px;
+
+    li {
+      display: flex;
+      align-items: center;
+      padding: 1rem 0;
+      border-bottom: 1px solid $border;
+    }
+
+    h3 {
+      font-size: clamp(1rem, 1.5vw, 1.35rem);
+      margin-bottom: 0;
+    }
+
+    p {
+      font-size: .9rem;
+      opacity: .72;
+      margin-top: .3rem;
+    }
+  }
+
+  @media (max-width: 800px) {
+    .grid {
+      gap: 2%;
+      grid-template-columns: 1.2fr .8fr;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .grid {
+      grid-template-columns: 1fr;
+
+      > img {
+        height: 280px;
+      }
+    }
+
+    .list {
+      margin-bottom: 1rem;
+    }
+  }
+}

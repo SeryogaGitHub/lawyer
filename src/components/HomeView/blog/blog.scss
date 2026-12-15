@@ -1,0 +1,68 @@
+@use '@scss/variables' as *;
+
+.blog {
+  .list {
+    margin-top: 2.25rem;
+  }
+
+  .post {
+    display: grid;
+    grid-template-columns: minmax(120px, 19%) 1fr auto;
+    gap: 1.2rem;
+    align-items: center;
+    padding: 1.1rem 1rem;
+    border-bottom: 1px solid $border;
+
+    img {
+      width: 100%;
+      aspect-ratio: 1;
+      border-radius: 5px;
+    }
+
+    small {
+      font-size: .75rem;
+      opacity: .7;
+    }
+
+    h3 {
+      margin: .3rem 0;
+      font-size: clamp(1rem, 1.5vw, 1.35rem);
+    }
+
+    p {
+      font-size: .9rem;
+      max-width: 650px;
+      opacity: .8;
+    }
+
+    &.featured {
+      grid-template-columns: 1fr auto;
+      background-size: cover;
+      background-position: center;
+      border-radius: 5px;
+      color: $white;
+
+      p { color: rgba($white, .8); }
+      min-height: clamp(180px, 15vw, 300px);
+      padding: 2rem 1.25rem;
+    }
+
+    @media (max-width: 520px) {
+      grid-template-columns: 90px 1fr;
+      gap: .75rem;
+
+      .btn {
+        grid-column: 2;
+        justify-self: start;
+      }
+
+      &.featured {
+        grid-template-columns: 1fr;
+
+        .btn {
+          grid-column: 1;
+        }
+      }
+    }
+  }
+}

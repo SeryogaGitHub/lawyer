@@ -1,0 +1,68 @@
+<script setup>
+import { blog } from './data.js';
+import { getImage } from '@data/images';
+
+const emit = defineEmits(['details']);
+</script>
+
+<template>
+  <section class="blog section bg-cream" id="blog">
+    <div class="center">
+      <h2 v-reveal>{{ blog.title }}</h2>
+
+      <p v-reveal class="section-intro">
+        {{ blog.description }}
+      </p>
+
+      <RouterLink
+        v-reveal
+        class="btn"
+        :to="blog.button.to"
+      >
+        {{ blog.button.title }}
+      </RouterLink>
+
+      <div class="list" id="blog-list">
+        <article
+          v-for="(post, i) in blog.posts"
+          :key="post.title"
+          v-reveal
+          class="post"
+          :class="{ featured: i === 0 }"
+          :style="i === 0 ? {
+            backgroundImage: `linear-gradient(90deg, #000c, #0001), url(${getImage(post.image)})`
+          } : null"
+        >
+          <img
+            v-if="i !== 0"
+            :src="getImage(post.image)"
+            :alt="post.title"
+            loading="lazy"
+          >
+
+          <div>
+            <small>
+              {{ post.date }} ·
+              {{ blog.labels.readTime }}:
+              {{ post.time }} {{ blog.labels.minutes }}
+            </small>
+
+            <h3>{{ post.title }}</h3>
+
+            <p>{{ post.description }}</p>
+          </div>
+
+          <button
+            class="btn"
+            :class="{ outline: i !== 0 }"
+            @click="emit('details', post)"
+          >
+            {{ blog.labels.readMore }}
+          </button>
+        </article>
+      </div>
+    </div>
+  </section>
+</template>
+
+<style lang="scss" src="./blog.scss"></style>

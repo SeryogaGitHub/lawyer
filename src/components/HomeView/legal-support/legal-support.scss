@@ -1,0 +1,17 @@
+@use '@scss/variables' as *;
+
+.legal-support {
+  background-size: cover;
+  background-position: center 40%;
+  min-height: clamp(300px, 32vw, 520px);
+  display: flex;
+  align-items: center;
+
+  h2 {
+    max-width: 650px
+  }
+
+  p {
+    margin: 1rem 0 1.5rem
+  }
+}

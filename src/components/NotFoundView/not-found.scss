@@ -1,0 +1,17 @@
+@use '@scss/variables' as *;
+
+.not-found {
+  min-height: 46vh;
+  display: grid;
+  place-items: center;
+
+  .code {
+    color: $black;
+    font-size: clamp(4rem, 12vw, 8rem);
+    margin-bottom: 0;
+  }
+
+  .btn {
+    margin-top: 24px;
+  }
+}

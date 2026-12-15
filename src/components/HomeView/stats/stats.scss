@@ -1,0 +1,48 @@
+@use '@scss/variables' as *;
+
+.stats {
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1rem;
+
+    article {
+      border-right: 1px solid #ffffff18;
+      padding-inline: 1rem;
+
+      &:last-child {
+        border-right: 0;
+      }
+    }
+
+    .app-icon {
+      background: transparent;
+      border: 1px solid #f4b34365;
+      color: $gold;
+      min-width: 42px;
+      width: 42px;
+      margin-right: 0;
+      height: 42px;
+      margin-bottom: .7rem;
+    }
+
+    strong {
+      display: block;
+      font-size: clamp(1.6rem, 3vw, 2.7rem);
+      font-weight: 500;
+    }
+
+    p {
+      font-size: .85rem;
+      opacity: .75;
+    }
+
+    @media (max-width: 800px) {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    @media (max-width: 520px) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+}

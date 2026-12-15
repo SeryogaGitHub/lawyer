@@ -1,0 +1,69 @@
+@use '@scss/variables' as *;
+
+.reviews {
+  .swiper {
+    padding: 1.5rem 0 2.25rem
+  }
+}
+
+.review {
+  max-width: 1040px;
+  margin: auto;
+  position: relative;
+  padding: 0 7%;
+
+  blockquote {
+    font-size: clamp(1.15rem, 2.1vw, 1.9rem);
+    line-height: 1.5;
+    margin: 1rem auto 1.5rem
+  }
+
+  &::before, &::after {
+    position: absolute;
+    font-family: Georgia, serif;
+    font-size: 5rem;
+    line-height: 1;
+    color: rgba($black, .22)
+  }
+
+  &::before {
+    content: '“';
+    left: 0;
+    top: 0
+  }
+
+  &::after {
+    content: '”';
+    right: 0;
+    bottom: 0
+  }
+
+  figcaption {
+    display: flex;
+    gap: .75rem;
+    align-items: center;
+    justify-content: center;
+    text-align: left;
+    font-size: .85rem;
+
+    img, .initial {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      object-fit: cover
+    }
+
+    .initial {
+      display: grid;
+      place-items: center;
+      background: $dark-green;
+      color: $white
+    }
+
+    small {
+      display: block;
+      opacity: .7
+    }
+  }
+}
+

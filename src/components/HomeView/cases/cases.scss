@@ -1,0 +1,110 @@
+@use '@scss/variables' as *;
+
+.cases {
+  position: relative;
+
+  .case-slide {
+    position: relative;
+    min-height: clamp(340px, 49vw, 720px);
+    display: grid;
+    place-items: center;
+    background-size: cover;
+    background-position: center;
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, #0009, #0003);
+    }
+
+    h2 {
+      position: relative;
+      color: $white;
+      text-align: center;
+      padding: 1rem;
+      font-size: clamp(2rem, 4.2vw, 4rem);
+    }
+  }
+
+  .case-preview {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    z-index: 2;
+    display: flex;
+    max-width: 90%;
+    background: $white;
+    color: $black;
+    gap: .5rem;
+
+    .item {
+      display: flex;
+      align-items: center;
+      gap: .55rem;
+      max-width: 250px;
+      border: 0;
+      background: transparent;
+      text-align: left;
+      padding: 0;
+      color: inherit;
+
+      img {
+        width: 64px;
+        height: 58px;
+      }
+
+      strong, small {
+        display: block;
+        font-size: .75rem;
+      }
+
+      small {
+        font-size: .65rem;
+        opacity: .65;
+      }
+    }
+
+    .navigation {
+      display: flex;
+      flex-direction: column;
+      background: $gold;
+
+      button {
+        border: 0;
+        background: transparent;
+        width: 30px;
+        flex: 1;
+        font-size: 1.35rem;
+      }
+    }
+
+    @media (max-width: 800px) {
+      max-width: 100%;
+
+      .item {
+        img {
+          width: 42px;
+          height: 42px;
+        }
+
+        strong {
+          font-size: .65rem;
+        }
+      }
+    }
+
+    @media (max-width: 520px) {
+      width: 100%;
+
+      .item {
+        flex: 1;
+        min-width: 0;
+
+        img {
+          display: none;
+        }
+      }
+    }
+  }
+}

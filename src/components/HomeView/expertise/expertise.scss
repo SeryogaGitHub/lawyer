@@ -1,0 +1,55 @@
+@use '@scss/variables' as *;
+
+.expertise .swiper {
+  margin-top: 2.5rem;
+  padding-bottom: 3rem
+}
+
+.expertise .swiper-wrapper {
+  align-items: stretch
+}
+
+.expertise .swiper-slide {
+  height: auto
+}
+
+.service-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  height: 100%;
+  border-right: 1px solid #ffffff20;
+  padding: 1.75rem 1.5rem;
+  transition: background .25s;
+  border-radius: 5px;
+
+  h3 {
+    margin: .9rem 0 .6rem;
+    font-size: clamp(1rem, 1.5vw, 1.35rem)
+  }
+
+  p {
+    font-size: .91rem;
+    opacity: .7;
+    margin-bottom: 1.8rem
+  }
+
+  .btn {
+    margin-top: auto
+  }
+
+  &:hover, &:focus-within {
+    background: #ffffff13;
+
+    .btn {
+      background: $gold;
+      color: $black;
+      border-color: $gold
+    }
+  }
+}
+
+
+.service-card .app-icon {
+  margin-right: 0;
+}

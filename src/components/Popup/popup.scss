@@ -1,0 +1,126 @@
+@use '@scss/variables' as *;
+
+.popup {
+  border: 0;
+  border-radius: 8px;
+  padding: 2rem;
+  width: min(90vw, 520px);
+  background: $cream;
+  color: $black;
+  --animation-duration: .3s;
+
+  &[open] {
+    animation: popup-open var(--animation-duration) ease both;
+
+    &::backdrop {
+      animation: backdrop-open var(--animation-duration) ease both;
+    }
+  }
+
+  &.closing {
+    animation: popup-close var(--animation-duration) ease both;
+
+    &::backdrop {
+      animation: backdrop-close var(--animation-duration) ease both;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    --animation-duration: 1ms;
+  }
+
+  &::backdrop {
+    background: #0009;
+  }
+
+  h2:not(:first-child) {
+    padding-right: 2rem;
+    margin-bottom: 1rem;
+  }
+
+  p {
+    color: rgba($black, .8);
+  }
+
+  form {
+    display: grid;
+    gap: 1rem;
+  }
+
+  label {
+    display: grid;
+    gap: .25rem;
+  }
+
+  input, textarea {
+    width: 100%;
+    background: $white;
+    border: 1px solid #aaa;
+    border-radius: 4px;
+    padding: .65rem;
+    margin-top: 0;
+  }
+
+  .btn-menu {
+    position: absolute;
+    right: 1rem;
+    top: 1rem;
+    border: 0;
+    background: transparent;
+    font-size: 1.5rem;
+
+    span{
+      background: $black;
+    }
+  }
+
+  .photo {
+    width: 100%;
+    border-radius: 5px;
+    margin-bottom: 1rem;
+  }
+}
+
+@keyframes popup-open {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes popup-close {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  to {
+    opacity: 0;
+    transform: translateY(30px) scale(.95);
+  }
+}
+
+@keyframes backdrop-open {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes backdrop-close {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}

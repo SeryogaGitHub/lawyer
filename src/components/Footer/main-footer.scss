@@ -1,0 +1,59 @@
+.main-footer {
+  padding: clamp(3rem, 6vw, 5rem) 0 1rem;
+
+  .grid {
+    display: grid;
+    grid-template-columns: 2.8fr repeat(4, 1fr);
+    gap: 1.4rem;
+
+    h2 {
+      font-size: 1.75rem;
+    }
+
+    h3 {
+      font-size: 1rem;
+      margin-bottom: .8rem;
+    }
+
+    p, a, button:not(.btn) {
+      display: block;
+      font-size: .85rem;
+      opacity: .7;
+      margin: .35rem 0;
+    }
+
+    button:not(.btn) {
+      padding: 0;
+      border: 0;
+      background: none;
+      color: inherit;
+      text-align: left;
+    }
+
+    .btn {
+      margin-top: 1rem;
+    }
+
+    @media (max-width: 800px) {
+      grid-template-columns: repeat(2, 1fr);
+
+      > div:first-child {
+        grid-column: 1/-1;
+      }
+    }
+  }
+
+  .bottom {
+    border-top: 1px solid #ffffff22;
+    margin-top: 3rem;
+    padding-top: 1rem;
+    display: flex;
+    justify-content: space-between;
+    font-size: .75rem;
+    opacity: .65;
+
+    @media (max-width: 520px) {
+      gap: 1rem;
+    }
+  }
+}

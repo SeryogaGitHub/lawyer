@@ -1,0 +1,244 @@
+@use '@scss/variables' as *;
+@use '@scss/mixins' as *;
+
+.main-header {
+  position: fixed;
+  width: 100%;
+  top: 38px;
+  z-index: 100;
+  transition: top .3s, background .3s, padding .3s;
+
+  &.scroll {
+    background: rgba($dark-green, .8);
+    backdrop-filter: blur(12px);
+    top: 0;
+    padding: 8px 0;
+  }
+
+  .center {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 32px;
+  }
+
+  .logo {
+    position: relative;
+    z-index: 2;
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+  }
+
+  .btn {
+    margin-top: 0;
+  }
+
+  @include m(1024px) {
+    top: 0;
+    padding: 16px 0;
+
+    &.scroll {
+      backdrop-filter: none;
+      padding: 12px 0;
+    }
+
+    &.open {
+      background: transparent;
+    }
+
+    .desktop-btn {
+      display: none;
+    }
+  }
+}
+
+body.open-menu {
+  @include m(1024px) {
+    overflow: hidden;
+  }
+}
+
+// Navigation
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  font-size: 16px;
+
+  a {
+    display: flex;
+    align-items: center;
+    position: relative;
+    padding-left: 28px;
+    color: rgba($white, .8);
+    transition: color .3s;
+
+    &:hover,
+    &.router-link-active {
+      color: $gold;
+    }
+  }
+
+  .mobile-btn {
+    display: none;
+  }
+
+  @include m(1024px) {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    gap: clamp(20px, 4vh, 40px);
+    padding: 100px 24px 40px;
+
+    background: $dark-green;
+    overflow-y: auto;
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    clip-path: inset(0 0 100% 0);
+
+    transition:
+            clip-path .7s cubic-bezier(.77, 0, .175, 1),
+            opacity .7s,
+            visibility .7s;
+
+    a,
+    .mobile-btn {
+      opacity: 0;
+      transform: translateY(30px);
+
+      transition:
+              opacity .35s,
+              transform .35s,
+              color .3s;
+    }
+
+    a {
+      padding: 0;
+      font-size: clamp(28px, 6vw, 56px);
+      font-weight: 500;
+      line-height: 1.2;
+    }
+
+    .mobile-btn {
+      display: inline-flex;
+      margin-top: 20px;
+    }
+
+    &.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+
+      clip-path: inset(0 0 0 0);
+
+      a,
+      .mobile-btn {
+        opacity: 1;
+        transform: translateY(0);
+
+        transition-delay:
+                calc(.25s + var(--index, 0) * .1s),
+                calc(.25s + var(--index, 0) * .1s),
+                0s;
+      }
+    }
+  }
+}
+
+// Hamburger button
+
+.btn-menu {
+  display: none;
+  position: relative;
+  z-index: 3;
+
+  width: 36px;
+  height: 28px;
+
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+
+  span {
+    position: absolute;
+    display: block;
+
+    width: 100%;
+    height: 2px;
+    left: 0;
+
+    background: $white;
+    border-radius: 2px;
+
+    transition:
+            transform .35s,
+            opacity .35s,
+            top .35s;
+
+    &:nth-child(1) {
+      top: 0;
+    }
+
+    &:nth-child(2),
+    &:nth-child(3) {
+      top: 13px;
+    }
+
+    &:nth-child(4) {
+      top: 26px;
+    }
+  }
+
+  &.open {
+    span {
+      &:nth-child(1),
+      &:nth-child(4) {
+        top: 13px;
+        opacity: 0;
+      }
+
+      &:nth-child(2) {
+        transform: rotate(45deg);
+      }
+
+      &:nth-child(3) {
+        transform: rotate(-45deg);
+      }
+    }
+  }
+
+  @include m(1024px) {
+    display: block;
+  }
+}
+
+// Accessibility
+
+@media (prefers-reduced-motion: reduce) {
+  .main-header,
+  .main-nav,
+  .main-nav a,
+  .main-nav .mobile-btn,
+  .btn-menu span {
+    transition-duration: 0s;
+    transition-delay: 0s;
+  }
+}
