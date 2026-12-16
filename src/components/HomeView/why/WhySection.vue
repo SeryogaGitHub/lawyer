@@ -5,7 +5,7 @@ import AppIcon from '@/components/AppIcon.vue';
 </script>
 
 <template>
-  <section class="why section bg-cream pb-0" id="about">
+  <section class="why bg-cream" id="about">
     <div class="center grid">
       <div>
         <h2 v-reveal>{{ whyWe.title }}</h2>

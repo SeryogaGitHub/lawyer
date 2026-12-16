@@ -51,10 +51,10 @@ function preview() {
               loading="lazy"
             >
 
-            <span class="content">
-              <strong>{{ item.title }}</strong>
-              <span>{{ item.description }}</span>
-            </span>
+            <div class="content">
+              <h4>{{ item.title }}</h4>
+              <p>{{ item.description }}</p>
+            </div>
           </button>
         </div>
       </div>
@@ -103,7 +103,7 @@ function preview() {
             class="rights-skill"
           >
             <div class="label">
-              <span>{{ skill.title }}</span>
+              <h4 class="mb-0">{{ skill.title }}</h4>
               <span>{{ skill.value }}%</span>
             </div>
 

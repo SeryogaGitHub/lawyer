@@ -12,12 +12,12 @@ export const protectingRights = {
     {
       title: 'Commercial Litigation',
       image: 'index-page/cases-section/advocacy.webp',
-      description: 'Practical legal support to resolve business disputes and protect your interests.'
+      description: 'Ultrices massa felis dolor imperdiet penatibus magna volutpat dis etiam condimentum feugiat habitant nunc'
     },
     {
       title: 'Strategic Interventions',
       image: 'index-page/cases-section/compliance.webp',
-      description: 'Thoughtful legal strategies for complex matters and changing circumstances.'
+      description: 'Eros a ex at penatibus cras odio ullamcorper penatibus bibendum aptent lectus lobortis bibendum per'
     }
   ],
 

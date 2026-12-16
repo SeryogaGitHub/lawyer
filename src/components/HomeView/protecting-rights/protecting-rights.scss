@@ -3,8 +3,8 @@
 .protecting-rights {
   .grid {
     display: grid;
-    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
-    gap: clamp(2rem, 9vw, 8rem);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.78fr);
+    gap: clamp(2rem, 11vw, 10rem);
     align-items: start;
   }
 
@@ -16,7 +16,7 @@
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1.3rem;
-    margin-top: 2.8rem;
+    margin-top: 3.3rem;
   }
 }
 
@@ -28,11 +28,17 @@
   aspect-ratio: .96;
   overflow: hidden;
   border: 0;
-  border-radius: 7px;
+  border-radius: 12px;
   text-align: left;
-  padding: 1rem;
+  padding: 1.2rem;
   color: $white;
   background: $dark-green;
+
+  .content{
+    p{
+      color: rgba($white, .8);
+    }
+  }
 
   img {
     position: absolute;
@@ -54,20 +60,6 @@
   &:hover img {
     transform: scale(1.05);
   }
-
-  .content {
-    display: grid;
-    gap: .4rem;
-
-    strong {
-      font-size: clamp(.95rem, 1.3vw, 1.3rem);
-    }
-
-    > span {
-      font-size: .85rem;
-      opacity: .85;
-    }
-  }
 }
 
 .rights-preview {
@@ -75,9 +67,9 @@
   display: grid;
   place-items: center;
   width: 100%;
-  aspect-ratio: 1.12;
+  aspect-ratio: 1.14;
   border: 0;
-  border-radius: 7px;
+  border-radius: 12px;
   overflow: hidden;
   padding: 0;
   background: $dark-green;
@@ -93,7 +85,7 @@
     position: relative;
     display: grid;
     place-items: center;
-    width: clamp(82px, 9vw, 132px);
+    width: clamp(82px, 9vw, 120px);
     aspect-ratio: 1;
     border-radius: 50%;
     background: $white;
@@ -126,17 +118,20 @@
 
 .rights-skills {
   display: grid;
-  gap: 1rem;
-  margin-top: 2rem;
+  gap: 10px;
+  margin-top: 40px;
 }
 
 .rights-skill {
   .label {
     display: flex;
     justify-content: space-between;
+    align-items: center;
     gap: .75rem;
-    font-size: .95rem;
-    margin-bottom: .55rem;
+    font-size: 16px;
+    margin-bottom: 10px;
+    font-family: $f5;
+    letter-spacing: -0.4px;
   }
 
   .track {

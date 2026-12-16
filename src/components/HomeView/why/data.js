@@ -6,7 +6,7 @@ export const whyWe = {
   description: intro,
 
   image: {
-    src: 'index-page/why-we/justice.webp',
+    src: 'index-page/why-we/justice.png',
     alt: 'Bronze statue of Lady Justice'
   },
 

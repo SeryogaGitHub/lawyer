@@ -6,15 +6,16 @@
   min-height: 46px;
   min-width: 130px;
   padding: 12px 24px;
-  margin-top: 32px;
+  margin-top: 28px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  border-radius: $r-4;
+  border-radius: 8px;
   background: $gold;
+  font-size: 16px;
   color: $black;
   white-space: nowrap;
   box-shadow: 0 10px 25px rgba($gold, .3), 0 4px 10px rgba($black, .12);

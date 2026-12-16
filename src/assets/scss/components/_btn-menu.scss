@@ -1,44 +1,6 @@
 @use '@scss/variables' as *;
 @use '@scss/mixins' as *;
 
-body.open-menu, .btn-menu.open{
-  .btn-menu{
-    &:hover{
-      span{
-        &:nth-child(2) {
-          transform: rotate(50deg);
-        }
-
-        &:nth-child(3) {
-          transform: rotate(-50deg);
-        }
-      }
-    }
-
-    span{
-      &:nth-child(1) {
-        top: 16px;
-        width: 0;
-        left: 50%;
-      }
-
-      &:nth-child(2) {
-        transform: rotate(45deg);
-      }
-
-      &:nth-child(3) {
-        transform: rotate(-45deg);
-      }
-
-      &:nth-child(4) {
-        top: 16px;
-        width: 0;
-        left: 50%;
-      }
-    }
-  }
-}
-
 .btn-menu{
   width: 28px;
   height: 20px;
@@ -46,6 +8,7 @@ body.open-menu, .btn-menu.open{
   cursor: pointer;
   border: none;
   display: none;
+  z-index: 3;
 
   @include m(1024px){
     display: block;
@@ -73,6 +36,42 @@ body.open-menu, .btn-menu.open{
 
     &:nth-child(4) {
       top: 16px;
+    }
+  }
+}
+
+body.open-menu .btn-menu, .btn-menu.open{
+  &:hover{
+    span{
+      &:nth-child(2) {
+        transform: rotate(50deg);
+      }
+
+      &:nth-child(3) {
+        transform: rotate(-50deg);
+      }
+    }
+  }
+
+  span{
+    &:nth-child(1) {
+      top: 16px;
+      width: 0;
+      left: 50%;
+    }
+
+    &:nth-child(2) {
+      transform: rotate(45deg);
+    }
+
+    &:nth-child(3) {
+      transform: rotate(-45deg);
+    }
+
+    &:nth-child(4) {
+      top: 16px;
+      width: 0;
+      left: 50%;
     }
   }
 }
