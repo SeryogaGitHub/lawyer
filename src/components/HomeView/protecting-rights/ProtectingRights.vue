@@ -20,23 +20,24 @@ function preview() {
   >
     <div class="center grid">
       <div class="left">
-        <h2 v-reveal>{{ protectingRights.title }}</h2>
+        <h2 v-gsap>{{ protectingRights.title }}</h2>
 
-        <p v-reveal class="section-intro">
+        <p v-gsap class="section-intro">
           {{ protectingRights.description }}
         </p>
 
-        <RouterLink
-          v-reveal
-          class="btn"
-          :to="protectingRights.button.to"
-        >
-          {{ protectingRights.button.title }}
-        </RouterLink>
+        <div v-gsap="{ rotation: -30, y: -20 }">
+          <RouterLink
+            class="btn"
+            :to="protectingRights.button.to"
+          >
+            {{ protectingRights.button.title }}
+          </RouterLink>
+        </div>
 
         <div
-          v-reveal="{ selector: '.rights-card', stagger: .13 }"
           class="cards"
+          v-gsap="{ scale: 0.8, y: 0 }"
         >
           <button
             v-for="item in protectingRights.cards"
@@ -61,7 +62,7 @@ function preview() {
 
       <div class="right">
         <button
-          v-reveal
+          v-gsap="{ scale: 0.8, y: 0 }"
           class="rights-preview"
           type="button"
           :aria-label="protectingRights.preview.ariaLabel"

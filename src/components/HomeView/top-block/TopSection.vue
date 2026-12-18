@@ -1,6 +1,6 @@
 <script setup>
 import team from '@img/index-page/top-block/team.webp'
-import { topSection } from './data.js'
+import {topSection} from './data.js'
 </script>
 
 <template>
@@ -12,14 +12,21 @@ import { topSection } from './data.js'
       alt="Lawvare legal team"
     ></div>
 
-    <div class="center" v-reveal="{ selector: 'h1, p, .btn', immediate: true, delay: .15, stagger: .14 }">
+    <div class="center" v-gsap="{ selector: 'h1, p', immediate: true, delay: .15, stagger: .14 }">
       <h1 class="title">{{ topSection.title }}</h1>
 
       <p class="description">
         {{ topSection.description }}
       </p>
 
-      <RouterLink class="btn" :to="{ name: 'home', hash: topSection.button.to }">{{ topSection.button.text }}</RouterLink>
+      <div v-gsap="{ rotation: -30, y: -20 }">
+        <RouterLink
+          class="btn"
+          :to="{ name: 'home', hash: topSection.button.to }"
+        >
+          {{ topSection.button.text }}
+        </RouterLink>
+      </div>
     </div>
   </section>
 </template>

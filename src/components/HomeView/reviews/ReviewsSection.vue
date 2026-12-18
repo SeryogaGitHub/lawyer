@@ -14,9 +14,9 @@ const modules = [Pagination, A11y];
 <template>
   <section class="reviews section bg-cream text-center" id="reviews">
     <div class="center">
-      <h2 v-reveal>{{ reviews.title }}</h2>
+      <h2 v-gsap>{{ reviews.title }}</h2>
 
-      <div v-reveal>
+      <div v-gsap>
         <Swiper
           :modules="modules"
           :pagination="{ clickable: true }"

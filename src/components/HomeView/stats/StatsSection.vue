@@ -5,7 +5,7 @@ import AppIcon from '@/components/AppIcon.vue'
 <template>
   <section class="stats section dark" aria-label="Our achievements">
     <div class="center grid">
-      <article v-reveal v-for="item in stats" :key="item.label">
+      <article v-gsap v-for="item in stats" :key="item.label">
         <AppIcon :name="item.icon"/>
 
         <strong>

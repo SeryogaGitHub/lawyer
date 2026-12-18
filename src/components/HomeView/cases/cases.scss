@@ -37,31 +37,32 @@
     background: $white;
     color: $black;
     gap: .5rem;
+    border-radius: 12px 0 0 0;
 
     .item {
       display: flex;
       align-items: center;
       gap: .55rem;
-      max-width: 250px;
+      max-width: 350px;
       border: 0;
       background: transparent;
       text-align: left;
-      padding: 0;
       color: inherit;
+      padding: 12px;
 
       img {
-        width: 64px;
-        height: 58px;
-      }
-
-      strong, small {
-        display: block;
-        font-size: .75rem;
+        width: 80px;
+        height: 80px;
+        border-radius: 4px;
       }
 
       small {
-        font-size: .65rem;
-        opacity: .65;
+
+      }
+
+      small {
+        font-size: 12px;
+        opacity: .6;
       }
     }
 
@@ -73,9 +74,15 @@
       button {
         border: 0;
         background: transparent;
-        width: 30px;
+        width: 48px;
         flex: 1;
-        font-size: 1.35rem;
+        font-size: 0;
+        color: white;
+        background: url(@img/icon/arrow.svg) no-repeat center/ 10px;
+
+        & + button{
+          transform: rotate(180deg);
+        }
       }
     }
 

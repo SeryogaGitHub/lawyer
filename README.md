@@ -1,4 +1,4 @@
-# Lawvare — Vue 3 landing page
+# Lawvare — Vue 3 landing page node v24.21.0
 
 Адаптивна верстка на основі наданого макета Home Page. Vue 3 Composition API, Vite, Vue Router, Sass, Swiper, GSAP. Зображення експортовано з наданого PDF; UI не є єдиним фоновим скриншотом.
 
@@ -27,7 +27,219 @@ VITE_BASE_PATH=/your-repository/
 Перевірте шлях перед npm run deploy. Назву репозиторію не зашито в код. Для history-mode у звичайного вебсервера має бути fallback до index.html; під час Vite build плагін pages-fallback створює dist/404.html з фінального index.html для GitHub Pages. Він завантажує застосунок на невідомих шляхах, але GitHub Pages може повернути HTTP 404 при прямому відкритті такого URL. Якщо використовується інший сервер із rewrite / SPA fallback, цей компроміс відсутній. NotFoundView має посилання на головну і мета robots noindex, follow.
 
 ## Анімації
-GSAP + ScrollTrigger: директиви `v-reveal`, `v-count`, `v-progress` у src/directives/animations.js. Анімації запускаються один раз при вході елемента у viewport. Vue автоматично очищає директиви при демонтуванні. Додаткові CSS-анімації — src/assets/scss/_animations.scss. Враховано prefers-reduced-motion; за зменшеного руху відображаються фінальні значення без анімацій. Swiper зберігає власну логіку переходів.
+GSAP + ScrollTrigger: директиви `v-gsap`, `v-count`, `v-progress` у src/directives/animations.js. Анімації запускаються один раз при вході елемента у viewport. Vue автоматично очищає директиви при демонтуванні. Додаткові CSS-анімації — src/assets/scss/_animations.scss. Враховано prefers-reduced-motion; за зменшеного руху відображаються фінальні значення без анімацій. Swiper зберігає власну логіку переходів.
+
+# GSAP — директиви Vue 3
+
+Документація для `src/directives/gsap.js`. Доступні `v-gsap` та `v-progress`.
+
+## 1. Встановлення та реєстрація
+
+```bash
+npm install gsap
+```
+
+У `main.js` перед `app.mount()`:
+
+```js
+import { gsapAnimation, progress } from '@/directives/gsap.js';
+
+app.directive('gsap', gsapAnimation);
+app.directive('progress', progress);
+```
+
+## 2. Параметри v-gsap
+
+| Параметр | Тип | За замовчуванням | Опис |
+|---|---|---|---|
+| `selector` | string / null | null | Селектор дочірніх елементів |
+| `x` | number | 0 | Початкове зміщення по X, px |
+| `y` | number | 40 | Початкове зміщення по Y, px |
+| `scale` | number | 1 | Початковий масштаб |
+| `opacity` | number | 0 | Початкова прозорість |
+| `rotation` | number | 0 | Початковий кут, градуси |
+| `duration` | number | 0.7 | Тривалість, с |
+| `delay` | number | 0 | Затримка, с |
+| `stagger` | number | 0.09 | Інтервал між початками анімацій, с |
+| `ease` | string | power2.out | Функція плавності |
+| `start` | string | top 85% | Позиція запуску ScrollTrigger |
+| `once` | boolean | true | Одноразовий запуск |
+| `immediate` | boolean | false | Запуск без ScrollTrigger |
+| `toggleActions` | string | play none none reverse | Дії при перетині меж тригера; застосовується при once: false |
+| `count` | boolean / string / number | false | Режим числового лічильника |
+| `from` | number | 0 | Початкове число лічильника |
+
+## 3. Базові анімації
+
+```vue
+<!-- Знизу -->
+<div v-gsap>Content</div>
+<!-- Зверху -->
+<div v-gsap="{ y: -40 }">Content</div>
+<!-- Зліва -->
+<div v-gsap="{ x: -60, y: 0 }">Content</div>
+<!-- Справа -->
+<div v-gsap="{ x: 60, y: 0 }">Content</div>
+<!-- Лише прозорість -->
+<div v-gsap="{ y: 0 }">Content</div>
+<!-- Збільшення -->
+<div v-gsap="{ scale: 0.8, y: 0 }">Content</div>
+<!-- Зменшення -->
+<div v-gsap="{ scale: 1.2, y: 0 }">Content</div>
+<!-- Обертання -->
+<div v-gsap="{ rotation: -15, y: 0 }">Content</div>
+<!-- Без зміни прозорості (для елемента з opacity: 1) -->
+<div v-gsap="{ opacity: 1, y: 40 }">Content</div>
+```
+
+## 4. Комбінації параметрів
+
+```vue
+<!-- Діагональна поява -->
+<div v-gsap="{ x: -50, y: 50, duration: 0.9 }">Content</div>
+<!-- Зміщення + масштаб -->
+<div v-gsap="{ y: 60, scale: 0.85, duration: 1 }">Content</div>
+<!-- Масштаб + обертання -->
+<div v-gsap="{ scale: 0.7, rotation: -12, y: 0 }">Content</div>
+<!-- Пружна поява -->
+<div v-gsap="{ scale: 0.8, y: 0, ease: 'back.out(1.7)' }">Content</div>
+<!-- Повільна поява -->
+<div v-gsap="{ y: 30, duration: 1.5, ease: 'power3.out' }">Content</div>
+<!-- Запуск після монтування -->
+<h1 v-gsap="{ immediate: true, delay: 0.2 }">Title</h1>
+```
+
+## 5. Послідовні анімації
+
+### Окремі елементи
+
+```vue
+<h2 v-gsap>Title</h2>
+<p v-gsap="{ delay: 0.15 }">Description</p>
+<a v-gsap="{ delay: 0.3 }" href="#contact">Contact</a>
+```
+
+### Група через selector
+
+```vue
+<div class="items" v-gsap="{ selector: '.item', stagger: 0.15, y: 50 }">
+    <article v-for="item in items" :key="item.id" class="item">
+        {{ item.title }}
+    </article>
+</div>
+```
+
+### Через індекс v-for
+
+```vue
+<article v-for="(item, index) in items" :key="item.id"
+         v-gsap="{ delay: index * 0.12 }">
+    {{ item.title }}
+</article>
+```
+
+### Почергова поява зліва та справа
+
+```vue
+<article v-for="(item, index) in items" :key="item.id"
+         v-gsap="{ x: index % 2 === 0 ? -40 : 40, y: 0 }">
+    {{ item.title }}
+</article>
+```
+
+`selector` запускає групу від одного тригера; окремі директиви мають власні тригери. Не дублюйте обидва способи для тих самих елементів.
+
+## 6. Керування прокручуванням
+
+```vue
+<div v-gsap="{ start: 'top 95%' }">Ранній запуск</div>
+<div v-gsap="{ start: 'top 60%' }">Пізніший запуск</div>
+<div v-gsap="{ once: false }">Поява та зворотна анімація</div>
+<div v-gsap="{ once: false, toggleActions: 'restart none none reset' }">
+    Повторний запуск після повернення
+</div>
+```
+
+`toggleActions` задає чотири дії: onEnter, onLeave, onEnterBack, onLeaveBack. `immediate: true` вимикає ScrollTrigger, але не скасовує delay.
+
+## 7. Числові лічильники
+
+```vue
+<span v-gsap="{ count: true }">70+</span>
+<span v-gsap="{ count: true, duration: 1.5 }">95%</span>
+<span v-gsap="{ count: true }">4.9</span>
+<span v-gsap="{ count: true }">4,9</span>
+<span v-gsap="{ count: true }">13 років</span>
+<span v-gsap="{ count: '150+', from: 50, duration: 2 }">150+</span>
+<span v-gsap="{ count: true, immediate: true }">100</span>
+```
+
+Режим count замінює звичайну анімацію, а не додає її. Для поєднання використовуйте вкладені елементи:
+
+```vue
+<div v-gsap="{ y: 30 }">
+    <span v-gsap="{ count: true, duration: 1.5 }">70+</span>
+    <p>Completed projects</p>
+</div>
+```
+
+Число має бути на початку рядка. Підтримуються десяткові дроби, від’ємні числа та суфікси. Розділювачі тисяч не підтримуються. Використовуйте лише статичний текст без вкладеної розмітки; реактивні зміни не обробляються.
+
+## 8. v-progress
+
+```vue
+<div class="progress">
+    <span v-progress style="width: 85%"></span>
+</div>
+<div class="progress">
+    <span v-progress="{ duration: 1.5, delay: 0.2 }" :style="{ width: '90%' }"></span>
+</div>
+```
+
+```scss
+.progress {
+    height: 8px;
+    background: #e5e5e5;
+    border-radius: 4px;
+    overflow: hidden;
+
+    span {
+        display: block;
+        height: 100%;
+        background: #b69d74;
+        border-radius: inherit;
+    }
+}
+```
+
+| Параметр | За замовчуванням |
+|---|---|
+| duration | 1.1 |
+| delay | 0 |
+| ease | power3.out |
+| start | top 94% |
+| once | true |
+| immediate | false |
+
+Ширина визначає кінцеве заповнення; GSAP анімує scaleX від 0 до початкового масштабу.
+
+## 9. Рекомендації та обмеження
+
+- Для звичайних анімацій достатньо 0.5–0.9 с; для лічильників — 1–2 с.
+- Не анімуйте один transform одночасно різними директивами або CSS transitions.
+- Для горизонтальних зміщень перевіряйте відсутність горизонтального скролу.
+- Не приховуйте контент глобально через opacity: 0: він має залишатися доступним без анімації.
+- Спільний setup має приймати restore для відновлення тексту лічильника.
+- Якщо count отримує значення через параметр, початковий текст елемента має відповідати цьому значенню, зокрема для режиму reduced motion.
+- Параметри scrub, pin, repeat, markers та довільні GSAP-властивості не передбачені поточною реалізацією директиви.
+- Приклади відповідають останній версії коду з обговорення; у реальному проєкті не тестувалися.
+
+## 10. Документація
+
+- [GSAP](https://gsap.com/docs/v3/)
+- [ScrollTrigger](https://gsap.com/docs/v3/Plugins/ScrollTrigger/)
+- [Vue custom directives](https://vuejs.org/guide/reusability/custom-directives.html)
+
 
 ## Організація SCSS без БЕМ
 Прості назви класів у межах секцій: .grid, .content, .list, .item, .navigation. Вкладеність SCSS обмежує ці селектори відповідною секцією. Для станів використовуються окремі класи .featured, .outline, .is-open. Класи сторонньої бібліотеки Swiper не перейменовано.

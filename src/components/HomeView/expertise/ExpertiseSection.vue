@@ -1,11 +1,11 @@
 <script setup>
-import { Swiper, SwiperSlide } from 'swiper/vue';
-import { Pagination, A11y } from 'swiper/modules';
+import {Swiper, SwiperSlide} from 'swiper/vue';
+import {Pagination, A11y} from 'swiper/modules';
 
 import 'swiper/css';
 import 'swiper/css/pagination';
 
-import { expertise } from './data.js';
+import {expertise} from './data.js';
 import AppIcon from '@/components/AppIcon.vue';
 
 const emit = defineEmits(['details']);
@@ -16,21 +16,22 @@ const modules = [Pagination, A11y];
 <template>
   <section class="expertise section dark" id="services">
     <div class="center">
-      <h2 v-reveal>{{ expertise.title }}</h2>
+      <h2 v-gsap>{{ expertise.title }}</h2>
 
-      <p v-reveal class="section-intro">
+      <p v-gsap class="section-intro">
         {{ expertise.description }}
       </p>
 
-      <RouterLink
-        v-reveal
-        class="btn outline"
-        :to="expertise.button.to"
-      >
-        {{ expertise.button.title }}
-      </RouterLink>
+      <div v-gsap="{ rotation: -30, y: -20 }">
+        <RouterLink
+          class="btn outline"
+          :to="expertise.button.to"
+        >
+          {{ expertise.button.title }}
+        </RouterLink>
+      </div>
 
-      <div v-reveal>
+      <div v-gsap>
         <Swiper
           id="expertise-cards"
           :modules="modules"

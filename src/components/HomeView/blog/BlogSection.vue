@@ -1,6 +1,6 @@
 <script setup>
-import { blog } from './data.js';
-import { getImage } from '@data/images';
+import {blog} from './data.js';
+import {getImage} from '@data/images';
 
 const emit = defineEmits(['details']);
 </script>
@@ -8,25 +8,26 @@ const emit = defineEmits(['details']);
 <template>
   <section class="blog section bg-cream" id="blog">
     <div class="center">
-      <h2 v-reveal>{{ blog.title }}</h2>
+      <h2 v-gsap>{{ blog.title }}</h2>
 
-      <p v-reveal class="section-intro">
+      <p v-gsap class="section-intro">
         {{ blog.description }}
       </p>
 
-      <RouterLink
-        v-reveal
-        class="btn"
-        :to="blog.button.to"
-      >
-        {{ blog.button.title }}
-      </RouterLink>
+      <div v-gsap="{ rotation: -30, y: -20 }">
+        <RouterLink
+          class="btn"
+          :to="blog.button.to"
+        >
+          {{ blog.button.title }}
+        </RouterLink>
+      </div>
 
       <div class="list" id="blog-list">
         <article
           v-for="(post, i) in blog.posts"
           :key="post.title"
-          v-reveal
+          v-gsap
           class="post"
           :class="{ featured: i === 0 }"
           :style="i === 0 ? {

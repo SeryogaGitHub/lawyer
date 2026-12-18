@@ -8,7 +8,7 @@ const emit = defineEmits(['contact']);
   <footer class="main-footer dark" id="contact">
     <div class="center">
       <div
-        v-reveal="{ selector: ':scope > *', stagger: .08 }"
+        v-gsap="{ selector: ':scope > *', stagger: .08 }"
         class="grid"
       >
         <div>

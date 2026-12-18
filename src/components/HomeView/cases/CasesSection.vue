@@ -34,12 +34,12 @@ const go = index => slider.value?.slideToLoop(index)
       </SwiperSlide>
     </Swiper>
 
-    <div class="case-preview" v-reveal="{ y: 8 }">
+    <div class="case-preview" v-gsap="{ y: 8 }">
       <button v-for="index in previews" :key="index" @click="go(index)" class="item">
         <img :src="getImage(cases[index].image)" alt="">
 
         <span>
-          <strong>{{cases[index].title }}</strong>
+          <h6>{{cases[index].title }}</h6>
           <small>{{ cases[index].category }}</small>
         </span>
       </button>

@@ -6,23 +6,23 @@ export const whyWe = {
   description: intro,
 
   image: {
-    src: 'index-page/why-we/justice.png',
+    src: 'justice.png',
     alt: 'Bronze statue of Lady Justice'
   },
 
   items: [
     {
-      icon: 'communication',
+      icon: 'communication.svg',
       title: 'Transparent Communication',
       description: 'We prioritize clear and open communication, ensuring you’re informed every step of the way.'
     },
     {
-      icon: 'award',
+      icon: 'award.svg',
       title: 'Proven Track Record',
       description: 'Our history of successful cases demonstrates our expertise and commitment to excellence.'
     },
     {
-      icon: 'hourglass',
+      icon: 'hourglass.svg',
       title: '24/7 Support Availability',
       description: 'We’re always here to assist, offering round-the-clock support for your legal needs.'
     }
