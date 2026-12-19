@@ -10,10 +10,10 @@ defineEmits(['contact'])
     :style="{backgroundImage:'linear-gradient(90deg,#000d,#0002),url('+consultation+')'}"
   >
 
-    <div class="center" v-gsap="{ selector: 'h2, p', stagger: .12 }">
-      <h2>{{ legalSupport.title }}</h2>
+    <div class="center">
+      <h2 v-gsap>{{ legalSupport.title }}</h2>
 
-      <p>{{ legalSupport.description }}</p>
+      <p v-gsap>{{ legalSupport.description }}</p>
 
       <div v-gsap="{ rotation: -30, y: -20 }">
         <button class="btn" @click="$emit('contact')">

@@ -3,6 +3,10 @@
 .cases {
   position: relative;
 
+  h6{
+    margin-bottom: 0;
+  }
+
   .case-slide {
     position: relative;
     min-height: clamp(340px, 49vw, 720px);
@@ -23,7 +27,6 @@
       color: $white;
       text-align: center;
       padding: 1rem;
-      font-size: clamp(2rem, 4.2vw, 4rem);
     }
   }
 
@@ -54,10 +57,6 @@
         width: 80px;
         height: 80px;
         border-radius: 4px;
-      }
-
-      small {
-
       }
 
       small {

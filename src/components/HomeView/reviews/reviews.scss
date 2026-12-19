@@ -2,55 +2,61 @@
 
 .reviews {
   .swiper {
-    padding: 1.5rem 0 2.25rem
+    padding: 26px 0 66px;
   }
 }
 
 .review {
-  max-width: 1040px;
-  margin: auto;
   position: relative;
   padding: 0 7%;
 
   blockquote {
-    font-size: clamp(1.15rem, 2.1vw, 1.9rem);
-    line-height: 1.5;
-    margin: 1rem auto 1.5rem
+    font-size: clamp(1.15rem, 2.1vw, 32px);
+    margin: 20px 0;
+  }
+
+  h6{
+    margin-bottom: 0;
   }
 
   &::before, &::after {
+    content: '';
+    width: 43px;
+    height: 32px;
     position: absolute;
-    font-family: Georgia, serif;
-    font-size: 5rem;
-    line-height: 1;
-    color: rgba($black, .22)
+    background: url(@img/icon/comma.png) no-repeat center/contain;
+    opacity: .2;
   }
 
   &::before {
-    content: '“';
-    left: 0;
-    top: 0
+    left: 58px;
+    top: -26px;
   }
 
   &::after {
-    content: '”';
-    right: 0;
+    right: 58px;
     bottom: 0
   }
 
   figcaption {
     display: flex;
-    gap: .75rem;
+    gap: 12px;
     align-items: center;
     justify-content: center;
     text-align: left;
-    font-size: .85rem;
+    font-size: 14px;
 
     img, .initial {
-      width: 44px;
-      height: 44px;
+      width: 48px;
+      height: 48px;
       border-radius: 50%;
       object-fit: cover
+    }
+
+    small {
+      display: block;
+      opacity: .6;
+      font-size: 14px;
     }
 
     .initial {
@@ -58,11 +64,6 @@
       place-items: center;
       background: $dark-green;
       color: $white
-    }
-
-    small {
-      display: block;
-      opacity: .7
     }
   }
 }

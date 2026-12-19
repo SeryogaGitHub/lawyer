@@ -11,6 +11,13 @@ import AppIcon from '@/components/AppIcon.vue';
 const emit = defineEmits(['details']);
 
 const modules = [Pagination, A11y];
+
+const images = import.meta.glob(
+  '@/assets/image/index-page/expertise-section/*.{jpg,jpeg,png,webp,avif,svg}',
+  { eager: true, import: 'default', query: '?url' }
+)
+
+const getImage = path => images[`/src/assets/image/index-page/expertise-section/${path}`]
 </script>
 
 <template>
@@ -50,14 +57,16 @@ const modules = [Pagination, A11y];
             :key="item.title"
           >
             <article class="service-card">
-              <AppIcon :name="item.icon"/>
+              <div class="app-icon icon-gold" aria-hidden="true">
+                <img :src="getImage(item.icon)" alt="">
+              </div>
 
               <h3>{{ item.title }}</h3>
 
               <p>{{ item.description }}</p>
 
               <button
-                class="btn outline"
+                class="btn border"
                 @click="emit('details', item)"
               >
                 {{ expertise.labels.learnMore }}

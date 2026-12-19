@@ -51,7 +51,7 @@ const modules = [Pagination, A11y];
                 </span>
 
                 <div>
-                  <strong>{{ item.name }}</strong>
+                  <h6>{{ item.name }}</h6>
 
                   <small>{{ item.city }}</small>
                 </div>

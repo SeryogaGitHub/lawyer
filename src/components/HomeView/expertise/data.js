@@ -16,32 +16,32 @@ export const expertise = {
 
   items: [
     {
-      icon: 'chart',
+      icon: 'business.svg',
       title: 'Business Law',
       description: 'Providing tailored legal solutions for businesses of all sizes. Navigate contracts, compliance, and disputes with confidence.'
     },
     {
-      icon: 'health',
+      icon: 'healthcare.svg',
       title: 'Healthcare Law',
       description: 'Specialized support for healthcare professionals and facilities. Ensure compliance and resolve medical-legal challenges effectively.'
     },
     {
-      icon: 'network',
+      icon: 'corporate.svg',
       title: 'Corporate Law',
       description: 'Comprehensive legal services for corporate operations and growth. Stay compliant and protect your organization’s interests.'
     },
     {
-      icon: 'people',
+      icon: 'family.svg',
       title: 'Family Law',
       description: 'Empathetic guidance for family legal matters like custody and divorce. Achieve resolutions that prioritize harmony and fairness.'
     },
     {
-      icon: 'house',
+      icon: 'business.svg',
       title: 'Real Estate Law',
       description: 'Reliable legal assistance for property transactions and disputes. Protect your investments with expert advice.'
     },
     {
-      icon: 'shield',
+      icon: 'corporate.svg',
       title: 'Criminal Defense',
       description: 'Representation to defend your rights and freedom. Get support at every step of the legal process.'
     }

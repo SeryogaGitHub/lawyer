@@ -8,7 +8,7 @@
 
     article {
       border-right: 1px solid #ffffff18;
-      padding-inline: 1rem;
+      padding: 22px 7px;
 
       &:last-child {
         border-right: 0;
@@ -17,24 +17,21 @@
 
     .app-icon {
       background: transparent;
-      border: 1px solid #f4b34365;
+      border: 1px solid $gold;
       color: $gold;
-      min-width: 42px;
-      width: 42px;
       margin-right: 0;
-      height: 42px;
-      margin-bottom: .7rem;
+      margin-bottom: 16px;
     }
 
     strong {
       display: block;
-      font-size: clamp(1.6rem, 3vw, 2.7rem);
+      font-size: clamp(1.6rem, 3vw, 48px);
       font-weight: 500;
+      line-height: 1.4;
     }
 
     p {
-      font-size: .85rem;
-      opacity: .75;
+      font-size: 18px;
     }
 
     @media (max-width: 800px) {

@@ -29,7 +29,7 @@ const go = index => slider.value?.slideToLoop(index)
           class="case-slide"
           :style="{backgroundImage:'url('+getImage(item.image)+')'}"
         >
-          <h2>{{ item.title }}</h2>
+          <h2 class="h1">{{ item.title }}</h2>
         </article>
       </SwiperSlide>
     </Swiper>
