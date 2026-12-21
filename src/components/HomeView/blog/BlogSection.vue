@@ -41,7 +41,7 @@ const emit = defineEmits(['details']);
             loading="lazy"
           >
 
-          <div>
+          <div class="description">
             <small>
               {{ post.date }} ·
               {{ blog.labels.readTime }}:

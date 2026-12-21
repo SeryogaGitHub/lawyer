@@ -21,6 +21,10 @@
   box-shadow: 0 10px 25px rgba($gold, .3), 0 4px 10px rgba($black, .12);
   transition: transform .35s cubic-bezier(.2, .8, .2, 1), background .35s ease, box-shadow .35s ease;
 
+  @include m(1024px) {
+    margin-top: 30px;
+  }
+
   @include m(460px) {
     width: 100%;
   }
@@ -79,8 +83,9 @@
     box-shadow: 0 4px 10px rgba($black, .3);
   }
 
-  @include m(1024px) {
-    margin-top: 30px;
+  &.outline{
+    border: $border;
+    background: transparent;
   }
 
   @media (prefers-reduced-motion: reduce) {
