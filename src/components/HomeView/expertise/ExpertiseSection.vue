@@ -6,7 +6,6 @@ import 'swiper/css';
 import 'swiper/css/pagination';
 
 import {expertise} from './data.js';
-import AppIcon from '@/components/AppIcon.vue';
 
 const emit = defineEmits(['details']);
 

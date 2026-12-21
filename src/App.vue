@@ -1,9 +1,7 @@
 <script setup>
-import { ref } from 'vue';
-
-import Header from '@/components/Header/Header.vue';
-import Footer from '@/components/Footer/Footer.vue';
-import Popup from '@/components/Popup/Popup.vue';
+import Footer from '@/components/Footer/Footer.vue'
+import Popup from '@/components/Popup/Popup.vue'
+import {ref} from "vue";
 
 const popup = ref(null);
 
@@ -14,8 +12,6 @@ function open(item = null) {
 
 <template>
   <div class="page">
-    <Header @contact="open()"/>
-
     <main class="main-content" id="main-content">
       <RouterView v-slot="{ Component }">
         <component
@@ -26,8 +22,8 @@ function open(item = null) {
       </RouterView>
     </main>
 
-    <Footer @contact="open()"/>
+    <Footer @contact="open()" />
   </div>
 
-  <Popup ref="popup"/>
+  <Popup ref="popup" />
 </template>

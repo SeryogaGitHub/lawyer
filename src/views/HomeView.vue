@@ -8,11 +8,14 @@ import CasesSection from '@/components/HomeView/cases/CasesSection.vue'
 import StatsSection from '@/components/HomeView/stats/StatsSection.vue'
 import BlogSection from '@/components/HomeView/blog/BlogSection.vue'
 import LegalSupport from '@/components/HomeView/legal-support/LegalSupport.vue'
+import Header from "@/components/Header/Header.vue";
 
 const emit = defineEmits(['contact', 'details'])
 </script>
 
 <template>
+  <Header @contact="emit('contact')" />
+
   <TopSection />
   <ProtectingRights @details="emit('details', $event)" />
   <WhySection />

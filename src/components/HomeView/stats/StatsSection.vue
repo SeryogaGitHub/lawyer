@@ -1,6 +1,5 @@
 <script setup>
 import {stats} from './data.js'
-import AppIcon from '@/components/AppIcon.vue'
 
 const images = import.meta.glob(
   '@/assets/image/index-page/stats-section/*.{jpg,jpeg,png,webp,avif,svg}',
