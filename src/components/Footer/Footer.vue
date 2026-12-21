@@ -1,5 +1,5 @@
 <script setup>
-import { footer } from './data';
+import {footer} from './data';
 
 const emit = defineEmits(['contact']);
 </script>
@@ -12,13 +12,15 @@ const emit = defineEmits(['contact']);
         class="grid"
       >
         <div>
-          <h2>{{ footer.info.title }}</h2>
+          <div class="description">
+            <h2>{{ footer.info.title }}</h2>
 
-          <p>{{ footer.info.description }}</p>
+            <p>{{ footer.info.description }}</p>
 
-          <button class="btn" @click="emit('contact')">
-            {{ footer.info.button }}
-          </button>
+            <button class="btn" @click="emit('contact')">
+              {{ footer.info.button }}
+            </button>
+          </div>
         </div>
 
         <nav :aria-label="footer.explore.title">
@@ -77,10 +79,12 @@ const emit = defineEmits(['contact']);
           <p>{{ footer.contact.description }}</p>
         </div>
       </div>
+    </div>
 
-      <div class="bottom">
-        <span>{{ footer.bottom.copyright }}</span>
-        <span>{{ footer.bottom.description }}</span>
+    <div class="bottom">
+      <div class="center">
+        <p>{{ footer.bottom.copyright }}</p>
+        <p>{{ footer.bottom.description }}</p>
       </div>
     </div>
   </footer>

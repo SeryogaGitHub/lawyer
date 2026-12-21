@@ -22,6 +22,10 @@ async function open(item = null) {
 function close() {
   if (!dialog.value?.open || isClosing.value) return;
 
+  dialog.value.querySelectorAll('video').forEach(video => {
+    video.pause();
+  });
+
   isClosing.value = true;
 }
 
@@ -33,6 +37,8 @@ function onAnimationEnd(event) {
   ) return;
 
   dialog.value.close();
+
+  content.value = null;
   isClosing.value = false;
 }
 
@@ -58,11 +64,25 @@ defineExpose({
       @animationend="onAnimationEnd"
     >
       <template v-if="content">
-        <h2 id="popup-title">{{ content.title }}</h2>
+        <h3 id="popup-title">
+          {{ content.title }}
+        </h3>
+
+        <iframe
+          v-if="content.media?.type === 'youtube'"
+          :src="content.media.src"
+          :title="content.title"
+          class="video"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen
+        ></iframe>
 
         <img
-          v-if="content.previewImage"
-          :src="content.previewImage"
+          v-else-if="content.media?.type === 'image' || content.previewImage"
+          :src="content.media?.type === 'image'
+    ? content.media.src
+    : content.previewImage"
           :alt="content.alt || popup.labels.previewAlt"
           class="photo"
         >
@@ -71,7 +91,9 @@ defineExpose({
       </template>
 
       <template v-else>
-        <h2 id="popup-title">{{ popup.title }}</h2>
+        <h3 id="popup-title">
+          {{ popup.title }}
+        </h3>
 
         <form
           v-if="!submitted"

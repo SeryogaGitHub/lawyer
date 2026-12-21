@@ -1,25 +1,35 @@
+@use '@scss/variables' as *;
+
 .main-footer {
   padding: clamp(3rem, 6vw, 5rem) 0 1rem;
 
   .grid {
     display: grid;
-    grid-template-columns: 2.8fr repeat(4, 1fr);
-    gap: 1.4rem;
+    grid-template-columns: 4.2fr repeat(4, 1fr);
+    gap: 10px;
 
     h2 {
-      font-size: 1.75rem;
+      font-size: 34px;
+      margin-bottom: 24px;
     }
 
     h3 {
-      font-size: 1rem;
-      margin-bottom: .8rem;
+      font-size: 24px;
+      margin-bottom: 20px;
     }
 
     p, a, button:not(.btn) {
       display: block;
-      font-size: .85rem;
-      opacity: .7;
-      margin: .35rem 0;
+      margin: 11px 0;
+    }
+
+    a{
+      opacity: .8;
+      font-family: $f;
+    }
+
+    p{
+      font-size: 16px;
     }
 
     button:not(.btn) {
@@ -47,13 +57,24 @@
     border-top: 1px solid #ffffff22;
     margin-top: 3rem;
     padding-top: 1rem;
-    display: flex;
-    justify-content: space-between;
-    font-size: .75rem;
-    opacity: .65;
+    font-size: 16px;
 
-    @media (max-width: 520px) {
-      gap: 1rem;
+    .center{
+      display: flex;
+      justify-content: space-between;
+
+      @media (max-width: 520px) {
+        gap: 1rem;
+      }
     }
+
+    p{
+      font-size: 16px;
+      margin-top: 0;
+    }
+  }
+
+  .description{
+    max-width: 350px;
   }
 }

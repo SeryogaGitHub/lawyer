@@ -31,7 +31,7 @@ const getImage = path => images[`/src/assets/image/index-page/expertise-section/
 
       <div v-gsap="{ rotation: -30, y: -20 }">
         <RouterLink
-          class="btn outline"
+          class="btn border"
           :to="expertise.button.to"
         >
           {{ expertise.button.title }}

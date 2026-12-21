@@ -4,11 +4,10 @@ import { getImage } from '@data/images';
 
 const emit = defineEmits(['details']);
 
-function preview() {
+function preview(item) {
   emit('details', {
-    title: protectingRights.preview.title,
-    previewImage: getImage(protectingRights.preview.image),
-    description: protectingRights.preview.description
+    ...item,
+    previewImage: getImage(item.image)
   });
 }
 </script>
@@ -44,7 +43,7 @@ function preview() {
             :key="item.title"
             class="rights-card"
             type="button"
-            @click="emit('details', item)"
+            @click="preview(item)"
           >
             <img
               :src="getImage(item.image)"
@@ -54,6 +53,7 @@ function preview() {
 
             <div class="content">
               <h4>{{ item.title }}</h4>
+
               <p>{{ item.description }}</p>
             </div>
           </button>
@@ -66,7 +66,7 @@ function preview() {
           class="rights-preview"
           type="button"
           :aria-label="protectingRights.preview.ariaLabel"
-          @click="preview"
+          @click="preview(protectingRights.preview)"
         >
           <img
             :src="getImage(protectingRights.preview.image)"
@@ -93,7 +93,10 @@ function preview() {
               </text>
             </svg>
 
-            <span class="triangle" aria-hidden="true"></span>
+            <span
+              class="triangle"
+              aria-hidden="true"
+            ></span>
           </span>
         </button>
 
@@ -105,6 +108,7 @@ function preview() {
           >
             <div class="label">
               <h4 class="mb-0">{{ skill.title }}</h4>
+
               <span>{{ skill.value }}%</span>
             </div>
 

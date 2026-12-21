@@ -24,10 +24,15 @@ export const protectingRights = {
   preview: {
     title: 'Meet Our Legal Team',
     image: 'index-page/legal-support/consultation.webp',
-    description: 'Team photo preview. The original video was not supplied.',
+    description: 'Meet our legal team and discover our approach to legal services.',
     alt: 'Legal team at the office',
-    ariaLabel: 'View team photo',
-    badge: 'MEET OUR TEAM · MEET OUR TEAM ·'
+    ariaLabel: 'Play team video',
+    badge: 'MEET OUR TEAM · MEET OUR TEAM ·',
+
+    media: {
+      type: 'youtube',
+      src: 'https://www.youtube.com/embed/Gp-FewaVUSk'
+    }
   },
 
   skills: [

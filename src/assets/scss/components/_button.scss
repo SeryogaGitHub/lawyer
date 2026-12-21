@@ -81,11 +81,12 @@
     border: 1px solid rgba($white, .1);
     color: $white;
     box-shadow: 0 4px 10px rgba($black, .3);
-  }
 
-  &.outline{
-    border: $border;
-    background: transparent;
+    &:hover {
+      background: $gold;
+      color: $black;
+      box-shadow: 0 10px 25px rgba($gold, .3), 0 4px 10px rgba($black, .12);
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {

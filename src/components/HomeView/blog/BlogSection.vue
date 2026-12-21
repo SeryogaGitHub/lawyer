@@ -1,8 +1,20 @@
 <script setup>
-import {blog} from './data.js';
-import {getImage} from '@data/images';
+import { blog } from './data.js';
+import {getImage} from '@data/images'
 
-const emit = defineEmits(['details']);
+const emit = defineEmits(['preview']);
+
+function openPreview(post) {
+  emit('preview', {
+    ...post,
+    media: {
+      ...post.media,
+      src: post.media.type === 'image'
+        ? getImage(post.media.src)
+        : post.media.src
+    }
+  });
+}
 </script>
 
 <template>
