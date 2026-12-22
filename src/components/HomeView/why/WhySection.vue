@@ -43,7 +43,7 @@ const getImage = path => images[`/src/assets/image/index-page/why-we/${path}`]
       <img
         :src="getImage(whyWe.image.src)"
         :alt="whyWe.image.alt"
-        v-gsap="{ scale: 0.2, y: 350 }"
+        v-gsap="{ scale: 0.2, y: 350, start: 'top 120%', }"
         loading="lazy"
       >
     </div>

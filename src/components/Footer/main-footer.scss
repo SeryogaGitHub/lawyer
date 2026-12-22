@@ -76,5 +76,9 @@
 
   .description{
     max-width: 350px;
+
+    @media (max-width: 800px){
+      margin-bottom: 30px;
+    }
   }
 }

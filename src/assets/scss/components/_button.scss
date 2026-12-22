@@ -60,28 +60,21 @@
     }
   }
 
-  &.white {
-    border: 1px solid rgba($black, .16);
-    background: $white;
-    color: $black;
-
-    &:hover {
-      background: $gold;
-      color: $white;
-      box-shadow: 0 10px 25px rgba($gold, .3), 0 4px 10px rgba($black, .12);
-
-      path {
-        stroke: $white;
-      }
-    }
-  }
-
   &.border{
     background: transparent;
     border: 1px solid rgba($white, .1);
     color: $white;
     box-shadow: 0 4px 10px rgba($black, .3);
+  }
 
+  &.outline{
+    border: $border;
+    background: transparent;
+    box-shadow: 0 4px 10px rgba($black, .3);
+  }
+
+  &.outline,
+  &.border{
     &:hover {
       background: $gold;
       color: $black;

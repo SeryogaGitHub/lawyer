@@ -1,25 +1,52 @@
 <script setup>
-import {ref, computed} from 'vue'
-import {Swiper, SwiperSlide} from 'swiper/vue'
-import {EffectFade, A11y} from 'swiper/modules'
+import { ref } from 'vue'
+import { Swiper, SwiperSlide } from 'swiper/vue'
+import { EffectFade, A11y } from 'swiper/modules'
+
+import 'swiper/css'
 import 'swiper/css/effect-fade'
-import {cases} from './data.js'
-import {getImage} from '@data/images'
+
+import { cases } from './data.js'
+import { getImage } from '@data/images'
 
 const active = ref(0)
 const slider = ref(null)
-const previews = computed(() => [1, 2, 3].map(offset => (active.value + offset) % cases.length))
-const go = index => slider.value?.slideToLoop(index)
+const previewSlider = ref(null)
+
+function initPreview(swiper) {
+  previewSlider.value = swiper
+  syncPreview()
+}
+
+function syncPreview() {
+  const nextIndex = (active.value + 1) % cases.length
+
+  previewSlider.value?.slideToLoop(nextIndex)
+}
+
+function onSlideChange(swiper) {
+  active.value = swiper.realIndex
+  syncPreview()
+}
+
+function go(index) {
+  slider.value?.slideToLoop(index)
+}
 </script>
+
 <template>
   <section class="cases dark" id="cases">
+
+    <!-- Основний слайдер -->
     <Swiper
-      :modules="[EffectFade,A11y]"
+      class="case-slider"
+      :modules="[EffectFade, A11y]"
       effect="fade"
-      :fade-effect="{crossFade:true}"
+      :fade-effect="{ crossFade: true }"
       :loop="true"
-      @swiper="slider=$event"
-      @slide-change="active=$event.realIndex"
+      :speed="600"
+      @swiper="slider = $event"
+      @slide-change="onSlideChange"
     >
       <SwiperSlide
         v-for="item in cases"
@@ -27,27 +54,79 @@ const go = index => slider.value?.slideToLoop(index)
       >
         <article
           class="case-slide"
-          :style="{backgroundImage:'url('+getImage(item.image)+')'}"
+          :style="{
+            backgroundImage: `url(${getImage(item.image)})`
+          }"
         >
           <h2 class="h1">{{ item.title }}</h2>
         </article>
       </SwiperSlide>
     </Swiper>
 
+    <!-- Слайдер прев’ю -->
     <div class="case-preview" v-gsap="{ y: 8 }">
-      <button v-for="index in previews" :key="index" @click="go(index)" class="item">
-        <img :src="getImage(cases[index].image)" alt="">
 
-        <span>
-          <h6>{{cases[index].title }}</h6>
-          <small>{{ cases[index].category }}</small>
-        </span>
-      </button>
+      <Swiper
+        class="preview-slider"
+        :modules="[A11y]"
+        :loop="true"
+        :speed="600"
+        :slides-per-view="1"
+        :space-between="16"
+        :breakpoints="{
+          480: {
+            slidesPerView: 1
+          },
+          768: {
+            slidesPerView: 2
+          },
+          1100: {
+            slidesPerView: 3
+          }
+        }"
+        @swiper="initPreview"
+      >
+        <SwiperSlide
+          v-for="(item, index) in cases"
+          :key="item.title"
+        >
+          <button
+            class="item"
+            type="button"
+            @click="go(index)"
+          >
+            <img
+              :src="getImage(item.image)"
+              :alt="item.title"
+            >
 
+            <span>
+              <h6>{{ item.title }}</h6>
+              <small>{{ item.category }}</small>
+            </span>
+          </button>
+        </SwiperSlide>
+      </Swiper>
+
+      <!-- Навігація -->
       <div class="navigation">
-        <button aria-label="Previous case" @click="slider?.slidePrev()">‹</button>
-        <button aria-label="Next case" @click="slider?.slideNext()">›</button>
+        <button
+          type="button"
+          aria-label="Previous case"
+          @click="slider?.slidePrev()"
+        >
+          ‹
+        </button>
+
+        <button
+          type="button"
+          aria-label="Next case"
+          @click="slider?.slideNext()"
+        >
+          ›
+        </button>
       </div>
+
     </div>
   </section>
 </template>

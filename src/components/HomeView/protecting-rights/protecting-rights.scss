@@ -1,4 +1,5 @@
 @use '@scss/variables' as *;
+@use '@scss/mixins' as *;
 
 .protecting-rights {
   .grid {
@@ -17,6 +18,10 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1.3rem;
     margin-top: 3.3rem;
+
+    @include m(360px){
+      grid-template-columns: 1fr;
+    }
   }
 }
 
@@ -25,7 +30,7 @@
   position: relative;
   align-items: flex-end;
   isolation: isolate;
-  aspect-ratio: .96;
+  min-height: 328px;
   overflow: hidden;
   border: 0;
   border-radius: 12px;
@@ -33,6 +38,10 @@
   padding: 1.2rem;
   color: $white;
   background: $dark-green;
+
+  @include m(1024px){
+    min-height: 24vw;
+  }
 
   .content{
     p{
@@ -150,12 +159,9 @@
   .protecting-rights .grid {
     gap: 2rem;
   }
+
   .protecting-rights .cards {
     gap: .75rem;
-  }
-  .rights-card {
-    aspect-ratio: .8;
-    padding: .7rem;
   }
 }
 
@@ -163,9 +169,7 @@
   .protecting-rights .grid {
     grid-template-columns: 1fr;
   }
-  .rights-card {
-    aspect-ratio: .95;
-  }
+
   .rights-card .content > span {
     font-size: .75rem;
   }

@@ -1,13 +1,20 @@
 @use '@scss/variables' as *;
+@use '@scss/mixins' as *;
 
 .popup {
   border: 0;
   border-radius: 8px;
   padding: 2rem;
-  width: min(90vw, 720px);
+  width: 720px;
   background: $cream;
   color: $black;
   --animation-duration: .3s;
+
+  @include m(768px){
+    padding: 2rem 12px 18px 12px;
+    width: 94vw;
+    max-width: initial;
+  }
 
   &[open] {
     animation: popup-open var(--animation-duration) ease both;

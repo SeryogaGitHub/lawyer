@@ -1,4 +1,5 @@
 @use '@scss/variables' as *;
+@use '@scss/mixins' as *;
 
 .cases {
   position: relative;
@@ -36,17 +37,28 @@
     bottom: 0;
     z-index: 2;
     display: flex;
-    max-width: 90%;
+    max-width: 910px;
     background: $white;
     color: $black;
-    gap: .5rem;
     border-radius: 12px 0 0 0;
+
+    @include m(1100px){
+      max-width: 80%;
+    }
+
+    @include m(768px){
+      max-width: initial;
+      border-radius: 0;
+    }
+
+    .swiper-slide{
+      display: flex;
+    }
 
     .item {
       display: flex;
       align-items: center;
       gap: .55rem;
-      max-width: 350px;
       border: 0;
       background: transparent;
       text-align: left;
@@ -106,10 +118,6 @@
       .item {
         flex: 1;
         min-width: 0;
-
-        img {
-          display: none;
-        }
       }
     }
   }
