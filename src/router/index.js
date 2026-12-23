@@ -26,22 +26,19 @@ const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes,
   scrollBehavior(to, from, savedPosition) {
-    if (savedPosition)
+    if (savedPosition) {
+      return savedPosition;
+    }
+
+    if (to.hash) {
       return {
-      ...savedPosition, behavior: 'instant'
+        el: to.hash,
+        behavior: 'smooth',
+        top: 80
+      };
     }
 
-    const hash = to.hash && document.getElementById(to.hash.slice(1))
-
-    if (hash) return {
-      el: hash,
-      behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
-    }
-
-    return {
-      top: 0,
-      behavior: 'instant'
-    }
+    return { top: 0 };
   }
 })
 

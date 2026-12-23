@@ -2,20 +2,20 @@ export const header = {
   navigation: {
     home: {
       title: 'Home',
-      to: '/'
+      to: '/#home'
     },
     about: {
       title: 'About Us',
-      to: '/about'
+      to: '/#about'
     },
     case: {
       title: 'Case',
-      to: '/case'
+      to: '/#cases'
     },
     contacts: {
       title: 'Contact',
-      to: '/contact'
+      to: '/#contact'
     },
   },
-  button: "Get in Touch"
+  button: 'Get in Touch'
 };

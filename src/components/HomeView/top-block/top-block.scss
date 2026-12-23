@@ -2,7 +2,7 @@
 @use '@scss/mixins' as *;
 
 .top-section {
-  min-height: 100dvh;
+  min-height: 100vh;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -23,6 +23,7 @@
     height: 100%;
     max-width: 1920px;
     margin: auto;
+    transition: .3s;
 
     &:after{
       content: "";
